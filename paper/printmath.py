@@ -1,4 +1,4 @@
-"""把两篇 Markdown 论文排成 PDF。所有正文、公式和图形均为矢量内容。"""
+"""把 Markdown 论文排成 PDF。所有正文、公式和图形均为矢量内容。"""
 
 import argparse
 from functools import lru_cache
@@ -367,6 +367,7 @@ def run(src, dest, running, accent):
 if __name__ == "__main__":
     opts = {
         "shifts": ("Variable shifts and sparse products", "COUNTING"),
+        "intervals": ("Ternary omissions in intervals", "INTERVALS"),
         "weights": ("The balanced weight of the exponent", "EXPONENTS"),
     }
     ap = argparse.ArgumentParser()

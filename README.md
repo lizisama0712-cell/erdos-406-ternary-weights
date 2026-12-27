@@ -1,6 +1,6 @@
 # Partial results on Erdős problem 406
 
-[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [Reproduction](VERIFY.md)
+[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [Reproduction](VERIFY.md)
 
 **Status** — AI-generated, unrefereed research. The original finiteness question remains open.
 
@@ -80,15 +80,30 @@ In particular any signed sum of geometric segments with a common ratio $s3^k$ re
 
 This extends the methods of [Per Ullberg, Mika and Nyx](https://aixiv.online/html/2612.01791v4) and [Michael Audric](https://aixiv.online/pdf/2612.05536). The bounds on exponents in Note II and the counting statements for the ternary words of powers in Note I have different hypotheses and proofs.
 
+## III. How many exponents can occur in an interval?
+
+Fix a positive integer $N$ and any interval $I$ of $N$ consecutive nonnegative integers. Let $H_I(m,b)$ count the indices $n\in I$ for which $|m2^n+b|$ is positive and omits at least one ordinary ternary digit. A number that omits two digits is counted once. For all integers $m\ne0$ and $b$ we obtain
+
+$$
+H_I(m,0)\ll N^{0.547274830},\qquad H_I(m,b)\ll N^{0.548341772}.
+$$
+
+The constants are independent of $I,m,b$. The [paper](paper/intervals.pdf) and its [source](paper/intervals.md) give an interpolation between the estimates and two theorems about translated 3-adic targets. The first estimate includes every exponent relevant to the original problem. It has an unspecified constant and allows infinitely many solutions.
+
+The argument builds on [Ullberg, Mika and Nyx](https://github.com/hmzakat-byte/erdos-406-research/tree/bea86bbbffd70a8f499f5c34ff2cd1e1efa949e3/counting) and [Camarero Vera, Result IX](https://github.com/Shagai/erdos406-results/tree/bb4b97e06f0b8496c425025b61de256548f50c266163e450b9d39b4be0434138/results/009-interval-counts), which gives $0.547719314$ for ordinary products. The new proof uses a joint probability law for three rotations, directed inequalities for pairs, a different trigonometric majorant and linear interpolation between knots. See [notes on the calculation](counting/NOTICE.md).
+
+The [full computation](counting/verify.py) uses NumPy. Its 26 recorded comparisons, all endpoint maxima and the continuous majorant can be checked offline. The infinite argument is a written proof.
+
 ## Inspect or reproduce
 
-The [source of Note I](paper/shifts.md) is readable without a PDF viewer. These short checks for the two notes need only Python 3.12 with its standard library.
+The [source of Note I](paper/shifts.md) is readable without a PDF viewer. These short checks for the three notes need only Python 3.12 with its standard library.
 
 ```sh
 python src/charges.py
 python src/shifts.py
 python src/examples.py
 python src/audit.py results
+python counting/verify.py
 ```
 
 See [VERIFY.md](VERIFY.md) for the Lean proof build, its dependency pins and PDF generation.

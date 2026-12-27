@@ -189,3 +189,32 @@ python src/campaign.py build/bin/fold build/crossradius --mode radius --jobs 1
 python src/campaign.py build/bin/fold build/crossdirect --mode direct --chunk 1 --jobs 1
 python paper/printmath.py weights --out build
 ```
+
+## 6. Recompute the interval estimates
+
+[Note III](paper/intervals.pdf) is independent of the Lean projects. The following checks were designed for a 64-bit Python 3.12 runtime. Run them from the repository root. Only the two longer checks require NumPy. A single worker suffices.
+
+```sh
+python -B counting/verify.py
+python -m pip install numpy==2.3.5
+python -B counting/verify.py --full
+python -B counting/crosscheck.py
+python paper/printmath.py intervals --out build
+```
+
+| File | Check |
+| --- | --- |
+| [envelope.py](counting/envelope.py) | Machin bounds, Taylor errors, second derivative estimate and 3,450 certified cells |
+| [scaling.py](counting/scaling.py) | Pair polynomial, slope partition, deterministic and zero-group inequalities and the 26 entries in [records.txt](counting/records.txt) |
+| [exponents.py](counting/exponents.py) | Logarithm intervals, spacing conditions and final balances |
+| [grid.py](counting/grid.py), [regular.py](counting/regular.py) | Corrected endpoint sums for the eight simple rows |
+| [joint.py](counting/joint.py) | Integer label bins, ordered edge checks and bounds for (18) in all 18 joint cases |
+| [crosscheck.py](counting/crosscheck.py) | Selected off-mesh interpolation samples and direct sums, independently grouping by integer label at seven rotations for each of six joint cases |
+
+The default call checks the first three rows of the table. It uses recorded maxima. With `--full` the fourth and fifth rows are also recomputed from the two JSON inputs, and every output record must match exactly. Allow several minutes and several hundred MiB of memory. The last program is a separate spot check. It shares the mesh and elementary arithmetic functions with the main implementation.
+
+The upward-rounded rates for $U,T,Z$ in units of $10^{-10}$ should be `26805358418`, `26831627054` and `26227384135`. The two ordinary bounds in units of $10^{-16}$ should be `5472748296287179` and `5472748295087412`. The largest local bound in the same units is `5483417718515562`.
+
+A regular record contains the family, alphabet, block length, slope count, mesh denominator, maximizing slope, endpoint index, rounded rate and the numerator and denominator for its $3h$-th power before taking the root. A joint record contains the slope, alphabet, $m$, mesh denominator, maximizing endpoint, rounded rate, the numerator of (18) over $10^{52}$ at 2.69 and two directed values $C_0(4),C_0(-4)$ scaled by $10^{16}$. All row indices start at zero.
+
+The written proof explains all uses of the finite inequalities. Verifying the programs does not establish the cited spacing theorem or mechanically check the analytic reductions. See the [calculation notes and credit](counting/NOTICE.md).

@@ -1,6 +1,6 @@
 # Erdős 第 406 题的部分结果
 
-[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [复现方法](VERIFY.md)
+[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [复现方法](VERIFY.md)
 
 **原题的有限性仍未证明。** 这份研究记录由 OpenAI Codex（GPT-6）应发布账号持有者的要求生成，尚未经过独立人工审查或同行评议。
 
@@ -67,11 +67,28 @@ $$
 - 对乘积限制，两套不同程序分别读取原变量和乘积，核对了 630 组参数。程序输出的 45,765 行精确极值和 47,590 行分块拒绝深度全部相容。[验证脚本](src/audit.py)可检查范围、见证和两种结果的一致性。确认没有遗漏分支还要重新运行穷举程序。
 - 本文用到 [Per Ullberg、Mika 和 Nyx](https://aixiv.online/html/2612.01791v4) 的五类归约与 [Michael Audric](https://aixiv.online/pdf/2612.05536) 的分块方法。当前结果仍然允许存在无限多个复杂度越来越高的解。
 
-运行以下命令可以核对两篇论文的样例和已发表的表格。完整复现方式见[验证指南](VERIFY.md)。
+## 第三篇　任意一段连续指数里可能有多少个解
+
+从任意非负整数开始，取连续 $N$ 个指数，组成区间 $I$。对整数 $m\ne0$ 和 $b$，记 $H_I(m,b)$ 为其中使 $|m2^n+b|$ 为正、且普通三进制表示缺少至少一种数字的指数个数。一个数即使缺少两种数字也只计一次。
+
+$$
+H_I(m,0)=O(N^{0.547274830}),\qquad H_I(m,b)=O(N^{0.548341772}).
+$$
+
+常数统一适用于所有区间、乘数和偏移。取 $m=1,b=0$，原题的解都包含在第一个计数中。这个结果限制了解出现的频率，仍然允许无穷多个解。
+
+[第三篇论文](paper/intervals.pdf)和[正文源码](paper/intervals.md)在 [Ullberg、Mika 和 Nyx](https://github.com/hmzakat-byte/erdos-406-research/tree/bea86bbbffd70a8f499f5c34ff2cd1e1efa949e3/counting) 以及 [Camarero Vera 的结果 IX](https://github.com/Shagai/erdos406-results/tree/bb4b97e06f0b8496c425025b61de256548f50c266163e450b9d39b4be0434138/results/009-interval-counts) 基础上，改用三个旋转量的联合概率分布，并重新构造了三角多项式上界。已有结果 IX 对普通乘积给出的指数为 $0.547719314$。两者的隐含常数都不明确，不能据此断言某个具体区间的数值上界变小。
+
+[完整复算程序](counting/verify.py)可离线重建 26 组数据。还提供了[逐项求和抽查](counting/crosscheck.py)。第三篇的数学推导需人工审读，代码检查其中的有限计算。
+
+## 复现方式
+
+运行以下命令可以核对三篇论文的样例和已发表的数值摘要。完整复现方式见[验证指南](VERIFY.md)。
 
 ```sh
 python src/charges.py
 python src/shifts.py
 python src/examples.py
 python src/audit.py results
+python counting/verify.py
 ```
