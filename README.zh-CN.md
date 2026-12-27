@@ -1,6 +1,6 @@
 # Erdős 第 406 题的部分结果
 
-[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [第七篇论文](paper/cyclic.pdf) · [第八篇论文](paper/packing.pdf) · [第九篇论文](paper/moments.pdf) · [复现方法](VERIFY.md)
+[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [第七篇论文](paper/cyclic.pdf) · [第八篇论文](paper/packing.pdf) · [第九篇论文](paper/moments.pdf) · [第十篇论文](paper/progressions.pdf) · [复现方法](VERIFY.md)
 
 **原题的有限性仍未证明。** 这份研究记录由 OpenAI Codex（GPT-6）应发布账号持有者的要求生成，尚未经过独立人工审查或同行评议。
 
@@ -13,6 +13,7 @@
 | $2^n$ 的三进制展开至少有 60 个 1 | [第七篇](paper/cyclic.pdf) |
 | 指数 $n$ 的平衡三进制展开至少有 20 个非零位 | [第二篇](paper/weights.pdf) |
 | 任意连续 $N$ 个指数中至多有 $O(N^{0.5395})$ 个解 | [第九篇](paper/moments.pdf) |
+| 任意公差非零的 $M$ 项等差数列中至多有 $O(M^{0.542})$ 个解 | [第十篇](paper/progressions.pdf) |
 | 对任何固定段数，只有有限多个解的所有 1 能用这么多条等差数列不重不漏地覆盖 | [第一篇](paper/shifts.pdf) |
 
 这些结论分别限制数位、指数和解的分布，仍然允许存在无限稀疏的解集。
@@ -161,6 +162,17 @@ $$H_I(m,b)\ll N^{0.5395}+L^{0.542},\qquad L=\#\{n\in I: |m|2^n\le 2|b|\}.$$
 附录定理 D 进一步给出固定平移时加权和的极限。对每个预先固定的输入、输出平移量，所用三次平均范数的指数增长率为 $2\rho$，且 $2.593258<2\rho<2.593260$。除以 $(2\rho)^d$ 后，加权和在 $L^3$ 中和几乎处处收敛到严格正、非常数的随机变量，并有一致的 $3/10000$ 阶负矩界。
 
 区间计数上界仍随 $N$ 增长，所以不能排除原题还有无穷多个解。
+
+## 第十篇　指数在公差任意大的等差数列里
+
+从非负整数中任取 $M$ 项等差数列 $n_j=n_0+dj$，公差 $d\ne0$ 可以任意大，也可以被任意高次的 3 整除。[第十篇](paper/progressions.pdf)证明，对任意整数 $m\ne0,c$，使 $|m2^{n_j}+c|$ 非零且在三进制中缺少至少一个数字的下标个数至多为 $O(M^{0.542})$。隐含常数与起点、公差和两个系数都无关。这里的 $M$ 只数项数。
+
+还有两种推广。
+
+- 如果每个三进制串能分成至多 $1+c_0\log M$ 个连续片段，每段可以各自缺少不同的数字，那么对某个绝对常数 $c_0>0$，同一上界仍然成立。论文没有给出实用的 $c_0$ 数值。
+- 如果从个位起预先为每一位指定两个允许的数字，全体下标共用这份规定，那么上界为 $O(M^{0.558})$。若每一对数字的差相同，可用 $0.542$。
+
+[正文](paper/progressions.md)也覆盖 $a^jb^{M-1-j}$，要求 $3\nmid ab$ 且 $|a|\ne|b|$。[整数核验](src/progressions.py)与[样本交叉检查](src/progression_samples.py)只需 Python 标准库。
 
 ## 复现方式
 

@@ -1,6 +1,6 @@
 # Partial results on Erdős problem 406
 
-[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [VII. Ones](paper/cyclic.pdf) · [VIII. Packing](paper/packing.pdf) · [IX. Moments](paper/moments.pdf) · [Reproduction](VERIFY.md)
+[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [VII. Ones](paper/cyclic.pdf) · [VIII. Packing](paper/packing.pdf) · [IX. Moments](paper/moments.pdf) · [X. Progressions](paper/progressions.pdf) · [Reproduction](VERIFY.md)
 
 **Status** — AI-generated, unrefereed research. The original finiteness question remains open.
 
@@ -13,6 +13,7 @@
 | Every further clean $2^n$ with $n>8$ has at least 60 ones. | [VII](paper/cyclic.pdf) |
 | Its exponent $n$ has at least 20 nonzero balanced ternary digits. | [II](paper/weights.pdf) |
 | Any $N$ consecutive nonnegative exponents contain $O(N^{0.5395})$ clean powers. | [IX](paper/moments.pdf) |
+| Any $M$-term arithmetic progression of nonzero step contains $O(M^{0.542})$ solutions uniformly in its step. | [X](paper/progressions.pdf) |
 | For each fixed $h$, only finitely many clean powers have their ones partitioned into at most $h$ arithmetic progressions of arbitrary steps. | [I](paper/shifts.pdf) |
 
 The bounds allow an infinite sparse set of exceptions. Each note separates the scope of the proof from the accompanying computation.
@@ -174,6 +175,12 @@ In particular, $H_I(m,0)\ll N^{0.5395}$. This improves the exponent $0.547274830
 The [proof](paper/moments.md) reveals successive digits of a random slope. Subtraction of conditional means leaves unit frequencies, on which multiplicative convolution and four finite inequalities control two third moments. At small denominators, averaging over multiples of a single integer vector sharpens the leading-digit test. The [reproduction guide](moments/README.md) explains the exact integer checks and the separate numerical comparisons.
 
 Appendix A proves a limit theorem for fixed input and output translations. The first norm in (3) has growth rate $2\rho$ with $2.593258<2\rho<2.593260$. After division by $(2\rho)^d$, the random sums converge in $L^3$ and almost surely to a strictly positive, nonconstant limit. The negative moment of order $3/10000$ is uniformly bounded.
+
+## X. What if the exponents are arbitrarily far apart?
+
+Let $n_j=n_0+dj$ be any progression of $M$ nonnegative exponents, with $d\ne0$. The [tenth note](paper/progressions.pdf) bounds the number of indices for which $|m2^{n_j}+c|$ is positive and omits a ternary digit by $O(M^{0.542})$. Here $m\ne0,c$ are arbitrary integers. The implied constant is independent of the starting point, step, scaling and translation. The step may be a large power of three.
+
+The bound still holds if each word can be divided into at most $1+c_0\log M$ consecutive pieces, each missing a digit of its own, for some absolute $c_0>0$. For an arbitrary prescribed pair of allowed trits at each position, common to all indices, the exponent is $0.558$. The [proof](paper/progressions.md) also covers the sequence $a^jb^{M-1-j}$ with $3\nmid ab$ and $|a|\ne|b|$. The [verification code](src/progressions.py) and [separate samples](src/progression_samples.py) use Python's standard library.
 
 ## Inspect or reproduce
 

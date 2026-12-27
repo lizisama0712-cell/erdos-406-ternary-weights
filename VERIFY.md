@@ -311,3 +311,17 @@ python paper/printmath.py moments --out build
 The first three commands need only Python 3.12. The first one treats the four recorded maxima as inputs. The optional second one runs small comparisons and includes floating-point diagnostics. The full command rebuilds the signed envelope certificate and each maximum using integer and rational arithmetic. It should report 47,134 accepted cells and the upward rates 25324074114, 26544892114, 25840417410 and 26603144325 in units of $10^{-10}$. The full command is the one required to check the numerical part of the argument. The typesetting command also needs the PDF dependencies in Section 4.
 
 These programs do not check the mathematical reductions or the use of the lower bound for a linear form in logarithms. The Lean projects concern other notes.
+
+## 13. Reproduce the bounds for arbitrary progressions
+
+[Note X](paper/progressions.pdf) uses the full check from Section 12 above for the fixed gap and the few-change extension. Run the following from the repository root with Python 3.12.
+
+```sh
+python -B moments/verify.py --full
+python -B src/progressions.py
+python -B src/progression_samples.py
+```
+
+The [main program](src/progressions.py) imports the integer enclosures and convolution helpers of Note IX. It reads the [nine cosine polynomials and two tree potentials](src/progressions.json). The six certified upper rates at scale $10^{10}$ are 25697983667 for the extra fixed RC test, then 25667838082, 28196266847, 26111767348, 27719680868 and 28169082710 for RA, RB, RC, T3 and T4 on all pairs of three-trit lists. The last line reports 95,040 rotation sums and 297 fixed-prefix checks. The `--fixed` option skips the new variable-list tests, tree and polynomial checks.
+
+The same program checks (3)–(6) at 6,336 small examples, including 2,659 wraps. These are consistency tests. The [additional program](src/progression_samples.py) uses ordinary floating point to compare 1,736 coefficients by integration between actual zeros, 216 partial sums, the six extremal examples by direct rotation, 900 envelope samples and 135 completed high sums. The analytic proof and its certified inequalities are independent of these floating-point checks.
