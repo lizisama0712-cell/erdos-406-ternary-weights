@@ -285,3 +285,14 @@ The optional `CYDETAIL` flag emits each individual success. The Python replay co
 The positional C arguments are the digit sum budget, inclusive beginning and exclusive end of the interval inside $[0,1062882)$, and an optional baseline switch. The row with budget 54 uses switch 1. All others use 0. To combine disjoint shards, keep the fixed budget and switch, add the event counts in the `total` and `low19` lines, and take the least of the `minimum` entries. The sentinel 500 means that a shard never reached the last loop.
 
 For each budget the search tries 66,430 children at 72, 22,607 at 78, 1,558 at 54, 64 clean extensions per retained class, then 757 children at 108. `hits108` counts successes for the last individual test and `pass108` counts final survivors. `minimum` is conditional on reaching that stage. The CSV is a record of the computation. To check the absence of missing children one must run the full progression and audit the implementation and its mathematical reduction. Neither the counter identities nor the samples alone give that conclusion.
+
+## 11. Check the packing examples
+
+[Note VIII](paper/packing.pdf) is a written proof. Sections 1–19 give the shift bound, Sections 20–26 treat general polynomials, and Sections 27–34 allow the two varying coefficients. The references and the scope of the earlier Lean results are on the final page.
+
+```sh
+python src/packing.py
+python paper/printmath.py packing --out build
+```
+
+The script uses the standard library. It compares greedy packings against brute force, tests the displacement lists and the behavior of scalar multiples, and inspects 30,661 selected minors for the content identity. The two rational checks at the end bound the sum in (10) for the examples in Section 36. The script illustrates the proofs and supplies no premise for them.

@@ -1,6 +1,6 @@
 # Partial results on Erdős problem 406
 
-[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [VII. Ones](paper/cyclic.pdf) · [Reproduction](VERIFY.md)
+[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [VII. Ones](paper/cyclic.pdf) · [VIII. Packing](paper/packing.pdf) · [Reproduction](VERIFY.md)
 
 **Status** — AI-generated, unrefereed research. The original finiteness question remains open.
 
@@ -138,6 +138,20 @@ This improves the threshold 56 in [Camarero Vera's Result III](https://github.co
 
 For the budget 58, the last stage tested 66,310,782,142 exponent classes. Of these, 35 passed the individual test and none passed the combined test. The [paper](paper/cyclic.md) gives the cover of all exponents, [code](src/cyclic.c) and [counts](results/cyclic.csv). For each of the [35 last candidates](results/terminal58.csv) you can recompute the individual and joint costs directly in Python, without enumerating the other classes. Full verification of Theorem 1 requires the finite computation. There is no upper bound on the number of ones here, so the original finiteness question remains open.
 
+## VIII. A stronger bound for the number of disagreements
+
+Write $D(n)$ for the fewest disagreements between the ordinary ternary expansion of $2^n$ and any positive shift, with zeros at both ends. [Note VIII](paper/packing.pdf) proves
+
+$$\#\{n\geq0:D(n)\leq K\}=O_\varepsilon(K^{3+\varepsilon}),\qquad \sum_{n\geq0}D(n)^{-r}<\infty\quad(r>3).$$
+
+Note I gives a Lean proof for the earlier exponent 21. The new result is a written proof using the [interval theorem of Evertse and Ferretti](https://annals.math.princeton.edu/2013/177-2/p04) and the distance estimate from Note I and [Camarero Vera, Result V](https://github.com/Shagai/erdos406-results/tree/a808d8cf193e5c6716de34ad1e983f87ee176b6ff5ea7a113d127e16f5d8b82b/results/005-sparse-powers). On a clean power, $D(n)/2$ counts the shortest exact cover of the positions of the ones by arithmetic progressions of one common step, minimizing over the step too.
+
+* [Sections 2–19](paper/packing.md) compare pairs of signed words at two scales and prove the shift estimate.
+* For any fixed nonzero polynomial multiplier $P(3^{p_1},\ldots,3^{p_d})$, exclude zero evaluations and write $l$ for the rank of the lattice of exponent-vector differences. Theorem 8 gives $O_{P,\varepsilon}(K^{l+2+\varepsilon})$ exponents admitting a choice with balanced weight at most $K$ after multiplication by the power. The bound is uniform in a further common nonzero integer multiplier.
+* Theorem 10 allows two varying coefficients and a varying shift. In particular, at most $O_\varepsilon(W K^{3+\varepsilon})$ exponents have all their disagreements for some shift in $K$ intervals of $W+1$ positions.
+
+The [small examples](src/packing.py) are illustrative. This argument has no computational cutoff or Lean certificate. It does not imply finiteness for arbitrary clean powers.
+
 ## Inspect or reproduce
 
 The [source of Note I](paper/shifts.md) is readable without a PDF viewer. The following short checks need only Python 3.12 with its standard library.
@@ -153,6 +167,7 @@ python src/blocks.py
 python src/rectangles.py
 python src/costtree.py
 python src/cyclic.py
+python src/packing.py
 ```
 
 See [VERIFY.md](VERIFY.md) for the Lean proof build, its dependency pins and PDF generation.

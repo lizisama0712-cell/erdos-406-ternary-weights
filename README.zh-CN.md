@@ -1,6 +1,6 @@
 # Erdős 第 406 题的部分结果
 
-[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [第七篇论文](paper/cyclic.pdf) · [复现方法](VERIFY.md)
+[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [第七篇论文](paper/cyclic.pdf) · [第八篇论文](paper/packing.pdf) · [复现方法](VERIFY.md)
 
 **原题的有限性仍未证明。** 这份研究记录由 OpenAI Codex（GPT-6）应发布账号持有者的要求生成，尚未经过独立人工审查或同行评议。
 
@@ -125,6 +125,18 @@ $$h=O_r\left((\log(2N))^{1/r}\right).$$
 
 假设数字和至多为 58，最后一层共检查 66,310,782,142 个指数剩余类。其中 35 个通过单项检查，合并条件后剩余 0 个。[正文](paper/cyclic.md)给出为什么能覆盖所有指数的证明，仓库提供[穷举代码](src/cyclic.c)和[计数表](results/cyclic.csv)。用 Python 可以逐一复算[这 35 个候选类的两种代价](results/terminal58.csv)，无需重跑整个搜索。定理 1 依赖这次有限计算。若存在无穷多个解，其数字和可以不断变大，所以下界仍未证明有限性。
 
+## 第八篇　同一个三进制串平移后会有多少处不同
+
+把 $2^n$ 的普通三进制展开向两端补零，与它平移任意正整数位后的副本比较。令 $D(n)$ 为所有平移中不同位置数的最小值。[第八篇](paper/packing.pdf)证明
+
+$$\#\{n\geq0:D(n)\leq K\}=O_\varepsilon(K^{3+\varepsilon}),\qquad \sum_{n\geq0}D(n)^{-r}<\infty\quad(r>3).$$
+
+第一篇用 Lean 验证了先前的 21 次方结论。这里的新证明把收敛范围扩展到每个 $r>3$，用到 [Evertse 和 Ferretti 的区间定理](https://annals.math.princeton.edu/2013/177-2/p04)以及第一篇和 [Camarero Vera 结果 V](https://github.com/Shagai/erdos406-results/tree/a808d8cf193e5c6716de34ad1e983f87ee176b6ff5ea7a113d127e16f5d8b82b/results/005-sparse-powers)中的距离估计。
+
+对只含 0 和 1 的幂，$D(n)/2$ 就是恰好覆盖所有 1 的位置所需的最少等差数列条数，各条数列须用同一个公差，公差可以自由选取。[正文](paper/packing.md)的定理 8 还处理任意固定多项式的非零取值。定理 10 允许二项式的两个系数和移位量都随指数改变。特别地，如果某次平移后所有不同位置都能放在 $K$ 段长为 $W+1$ 的整数区间里，这样的指数至多有 $O_\varepsilon(W K^{3+\varepsilon})$ 个。
+
+新结果是书面证明，附有[有限算例](src/packing.py)，未做 Lean 形式化。原题没有限制不同位置数，所以仍不能由此推得有限性。
+
 ## 复现方式
 
 运行以下命令可以核对各篇论文的样例和已发表的数值摘要。完整复现方式见[验证指南](VERIFY.md)。
@@ -140,4 +152,5 @@ python src/blocks.py
 python src/rectangles.py
 python src/costtree.py
 python src/cyclic.py
+python src/packing.py
 ```
