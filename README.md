@@ -1,6 +1,6 @@
 # Partial results on Erdős problem 406
 
-[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [VII. Ones](paper/cyclic.pdf) · [VIII. Packing](paper/packing.pdf) · [IX. Moments](paper/moments.pdf) · [X. Progressions](paper/progressions.pdf) · [Reproduction](VERIFY.md)
+[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [VII. Ones](paper/cyclic.pdf) · [VIII. Packing](paper/packing.pdf) · [IX. Moments](paper/moments.pdf) · [X. Progressions](paper/progressions.pdf) · [XI. Mismatches](paper/cross.pdf) · [Reproduction](VERIFY.md)
 
 **Status** — AI-generated, unrefereed research. The original finiteness question remains open.
 
@@ -14,6 +14,7 @@
 | Its exponent $n$ has at least 20 nonzero balanced ternary digits. | [II](paper/weights.pdf) |
 | Any $N$ consecutive nonnegative exponents contain $O(N^{0.5395})$ clean powers. | [IX](paper/moments.pdf) |
 | Any $M$-term arithmetic progression of nonzero step contains $O(M^{0.542})$ solutions uniformly in its step. | [X](paper/progressions.pdf) |
+| At most $O_\epsilon(h^{7/3+\epsilon})$ clean powers have at most $h$ runs of ones at a common step chosen for each power. | [XI](paper/cross.pdf) |
 | For each fixed $h$, only finitely many clean powers have their ones partitioned into at most $h$ arithmetic progressions of arbitrary steps. | [I](paper/shifts.pdf) |
 
 The bounds allow an infinite sparse set of exceptions. Each note separates the scope of the proof from the accompanying computation.
@@ -182,6 +183,14 @@ Let $n_j=n_0+dj$ be any progression of $M$ nonnegative exponents, with $d\ne0$. 
 
 The bound still holds if each word can be divided into at most $1+c_0\log M$ consecutive pieces, each missing a digit of its own, for some absolute $c_0>0$. For an arbitrary prescribed pair of allowed trits at each position, common to all indices, the exponent is $0.558$. The [proof](paper/progressions.md) also covers the sequence $a^jb^{M-1-j}$ with $3\nmid ab$ and $|a|\ne|b|$. The [verification code](src/progressions.py) and [separate samples](src/progression_samples.py) use Python's standard library.
 
+## XI. A smaller exponent for mismatches
+
+[Note XI](paper/cross.pdf) proves that $O_\epsilon(K^{7/3+\epsilon})$ nonnegative exponents have $D(x)\leq K$, where $D(x)$ is the fewest ordinary ternary digit mismatches between $2^x$ and a positive shift of itself, with zero padding. The step can vary with $x$. This proves convergence of $\sum_x D(x)^{-r}$ for all real $r>7/3$, including $r=3$.
+
+For a clean power the mismatch count at a fixed step is twice the number of runs of ones along the residue classes of that step. In particular the number of clean powers whose ones form at most $h$ such runs is $O_\epsilon(h^{7/3+\epsilon})$. This gives no uniform bound on the required number of runs.
+
+The [proof](paper/cross.md) handles $w((3^p\pm1)u2^x)$ uniformly in the nonzero integer $u$ with a freely chosen $p\geq1$. It builds on Note VIII. The [finite checks](src/cross.py) cover carries, rank comparisons and exact identities after cancellations.
+
 ## Inspect or reproduce
 
 The [source of Note I](paper/shifts.md) is readable without a PDF viewer. The following short checks need only Python 3.12 with its standard library.
@@ -199,6 +208,7 @@ python src/costtree.py
 python src/cyclic.py
 python src/packing.py
 python moments/verify.py
+python src/cross.py
 ```
 
 See [VERIFY.md](VERIFY.md) for the Lean proof build, its dependency pins and PDF generation.

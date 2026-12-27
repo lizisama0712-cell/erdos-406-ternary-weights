@@ -378,6 +378,7 @@ def run(src, dest, running, accent):
 
 if __name__ == "__main__":
     opts = {
+        "cross": ("Counting powers with a freely chosen shift", "VARIABLE SHIFTS"),
         "shifts": ("Variable shifts and sparse products", "COUNTING"),
         "rectangles": ("Sumsets in exceptional exponents", "SUMSETS"),
         "cyclic": ("Ones in a clean power of two", "CYCLIC CARRIES"),

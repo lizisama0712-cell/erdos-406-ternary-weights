@@ -1,6 +1,6 @@
 # Erdős 第 406 题的部分结果
 
-[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [第七篇论文](paper/cyclic.pdf) · [第八篇论文](paper/packing.pdf) · [第九篇论文](paper/moments.pdf) · [第十篇论文](paper/progressions.pdf) · [复现方法](VERIFY.md)
+[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [第七篇论文](paper/cyclic.pdf) · [第八篇论文](paper/packing.pdf) · [第九篇论文](paper/moments.pdf) · [第十篇论文](paper/progressions.pdf) · [第十一篇论文](paper/cross.pdf) · [复现方法](VERIFY.md)
 
 **原题的有限性仍未证明。** 这份研究记录由 OpenAI Codex（GPT-6）应发布账号持有者的要求生成，尚未经过独立人工审查或同行评议。
 
@@ -14,6 +14,7 @@
 | 指数 $n$ 的平衡三进制展开至少有 20 个非零位 | [第二篇](paper/weights.pdf) |
 | 任意连续 $N$ 个指数中至多有 $O(N^{0.5395})$ 个解 | [第九篇](paper/moments.pdf) |
 | 任意公差非零的 $M$ 项等差数列中至多有 $O(M^{0.542})$ 个解 | [第十篇](paper/progressions.pdf) |
+| 所有 1 能沿同一步长分成至多 $h$ 段的解不超过 $O_\epsilon(h^{7/3+\epsilon})$ 个 | [第十一篇](paper/cross.pdf) |
 | 对任何固定段数，只有有限多个解的所有 1 能用这么多条等差数列不重不漏地覆盖 | [第一篇](paper/shifts.pdf) |
 
 这些结论分别限制数位、指数和解的分布，仍然允许存在无限稀疏的解集。
@@ -174,6 +175,16 @@ $$H_I(m,b)\ll N^{0.5395}+L^{0.542},\qquad L=\#\{n\in I: |m|2^n\le 2|b|\}.$$
 
 [正文](paper/progressions.md)也覆盖 $a^jb^{M-1-j}$，要求 $3\nmid ab$ 且 $|a|\ne|b|$。[整数核验](src/progressions.py)与[样本交叉检查](src/progression_samples.py)只需 Python 标准库。
 
+## 第十一篇　错位数的三次方倒数之和收敛
+
+[第十一篇](paper/cross.pdf)加强了第一篇和第八篇的结论。继续用 $D(n)$ 表示 $2^n$ 的普通三进制展开与自身平移后最少有多少处不同，两端都补零。每个 $n$ 可以单独选步长。
+
+对任意 $\epsilon>0$，满足 $D(n)\le K$ 的非负整数 $n$ 至多有 $O_\epsilon(K^{7/3+\epsilon})$ 个。因此 $\sum_n D(n)^{-r}$ 对任意 $r>7/3$ 收敛，包含 $r=3$。
+
+若一个幂只含 0 和 1，沿着同一步长把所有 1 分成连续的等差数列，每段有进、出两处变化。能分成至多 $h$ 段的解至多有 $O_\epsilon(h^{7/3+\epsilon})$ 个。我们还不知道是否存在对所有解通用的段数上界。
+
+[证明](paper/cross.md)对任意非零整数 $u$ 统一处理 $w((3^p\pm1)u2^n)$，允许 $p$ 随 $n$ 改变。[核对程序](src/cross.py)检查了进位、删去部分区间后的计数和局部周期产生的整数等式。
+
 ## 复现方式
 
 运行以下命令可以核对各篇论文的样例和已发表的数值摘要。完整复现方式见[验证指南](VERIFY.md)。
@@ -191,4 +202,5 @@ python src/costtree.py
 python src/cyclic.py
 python src/packing.py
 python moments/verify.py
+python src/cross.py
 ```

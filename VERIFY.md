@@ -325,3 +325,13 @@ python -B src/progression_samples.py
 The [main program](src/progressions.py) imports the integer enclosures and convolution helpers of Note IX. It reads the [nine cosine polynomials and two tree potentials](src/progressions.json). The six certified upper rates at scale $10^{10}$ are 25697983667 for the extra fixed RC test, then 25667838082, 28196266847, 26111767348, 27719680868 and 28169082710 for RA, RB, RC, T3 and T4 on all pairs of three-trit lists. The last line reports 95,040 rotation sums and 297 fixed-prefix checks. The `--fixed` option skips the new variable-list tests, tree and polynomial checks.
 
 The same program checks (3)–(6) at 6,336 small examples, including 2,659 wraps. These are consistency tests. The [additional program](src/progression_samples.py) uses ordinary floating point to compare 1,736 coefficients by integration between actual zeros, 216 partial sums, the six extremal examples by direct rotation, 900 envelope samples and 135 completed high sums. The analytic proof and its certified inequalities are independent of these floating-point checks.
+
+## 14. Test the identities for variable shifts
+
+Run `python -B src/cross.py` with Python 3.12 and its standard library. [Note XI](paper/cross.pdf) is a written proof building on Notes I, IV and VIII. The checks illustrate specific steps. The improved exponent has no Lean verification here.
+
+- 17,488 products and 55,296 eligible positions in the support and local carry tests of Section 2A.
+- 24,552 exact minima after cell deletion and 10,170 checks of the maximum radius in the selection of Section 8.
+- 768 cut comparisons in Section 10, including both signs, distinct and equal labels and both signs of the input. There were 764 cuts with a common top zero. The remaining four also satisfy the identity by direct computation.
+
+The examples in Section 17 give the inputs used for each test.
