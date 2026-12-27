@@ -382,6 +382,7 @@ if __name__ == "__main__":
         "rectangles": ("Sumsets in exceptional exponents", "SUMSETS"),
         "cyclic": ("Ones in a clean power of two", "CYCLIC CARRIES"),
         "packing": ("Packing and variable ternary shifts", "PACKING"),
+        "moments": ("Moments and interval counts", "MOMENTS"),
         "blocks": ("Long blocks in powers of two", "DIGIT BLOCKS"),
         "twosided": ("Two ends of a power of two", "TWO ENDS"),
         "intervals": ("Ternary omissions in intervals", "INTERVALS"),

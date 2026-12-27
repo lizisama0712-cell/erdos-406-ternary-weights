@@ -1,10 +1,21 @@
 # Partial results on Erdős problem 406
 
-[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [VII. Ones](paper/cyclic.pdf) · [VIII. Packing](paper/packing.pdf) · [Reproduction](VERIFY.md)
+[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [VII. Ones](paper/cyclic.pdf) · [VIII. Packing](paper/packing.pdf) · [IX. Moments](paper/moments.pdf) · [Reproduction](VERIFY.md)
 
 **Status** — AI-generated, unrefereed research. The original finiteness question remains open.
 
 [Erdős problem 406](https://www.erdosproblems.com/forum/thread/406) asks whether only finitely many exponents $n\geq0$ have the property that every ordinary ternary digit of $2^n$ belongs to $\{0,1\}$. Call such a power clean. The exponents $0,2,8$ give the familiar examples.
+
+### Direct implications for the original problem
+
+| Necessary condition or bound | Proof |
+|---|---|
+| Every further clean $2^n$ with $n>8$ has at least 60 ones. | [VII](paper/cyclic.pdf) |
+| Its exponent $n$ has at least 20 nonzero balanced ternary digits. | [II](paper/weights.pdf) |
+| Any $N$ consecutive nonnegative exponents contain $O(N^{0.5395})$ clean powers. | [IX](paper/moments.pdf) |
+| For each fixed $h$, only finitely many clean powers have their ones partitioned into at most $h$ arithmetic progressions of arbitrary steps. | [I](paper/shifts.pdf) |
+
+The bounds allow an infinite sparse set of exceptions. Each note separates the scope of the proof from the accompanying computation.
 
 ## I. Counting powers of two with few mismatches under a ternary shift
 
@@ -152,6 +163,18 @@ Note I gives a Lean proof for the earlier exponent 21. The new result is a writt
 
 The [small examples](src/packing.py) are illustrative. This argument has no computational cutoff or Lean certificate. It does not imply finiteness for arbitrary clean powers.
 
+## IX. Martingale differences for ternary digit omissions
+
+Let $I$ consist of $N$ consecutive nonnegative integers. Let $H_I(m,b)$ count the $n\in I$ for which $|m2^n+b|$ is positive and its ordinary ternary expansion omits at least one digit, which can vary with $n$. Uniformly for all integers $m\ne0$ and $b$, [Note IX](paper/moments.pdf) proves
+
+$$H_I(m,b)\ll N^{0.5395}+L^{0.542},\qquad L=\#\{n\in I: |m|2^n\le 2|b|\}.$$
+
+In particular, $H_I(m,0)\ll N^{0.5395}$. This improves the exponent $0.547274830$ of Note III for scaled powers. The uniform translated bound improves from $0.548341772$ to $0.542$. The interval count still grows with $N$.
+
+The [proof](paper/moments.md) reveals successive digits of a random slope. Subtraction of conditional means leaves unit frequencies, on which multiplicative convolution and four finite inequalities control two third moments. At small denominators, averaging over multiples of a single integer vector sharpens the leading-digit test. The [reproduction guide](moments/README.md) explains the exact integer checks and the separate numerical comparisons.
+
+Appendix A proves a limit theorem for fixed input and output translations. The first norm in (3) has growth rate $2\rho$ with $2.593258<2\rho<2.593260$. After division by $(2\rho)^d$, the random sums converge in $L^3$ and almost surely to a strictly positive, nonconstant limit. The negative moment of order $3/10000$ is uniformly bounded.
+
 ## Inspect or reproduce
 
 The [source of Note I](paper/shifts.md) is readable without a PDF viewer. The following short checks need only Python 3.12 with its standard library.
@@ -168,6 +191,7 @@ python src/rectangles.py
 python src/costtree.py
 python src/cyclic.py
 python src/packing.py
+python moments/verify.py
 ```
 
 See [VERIFY.md](VERIFY.md) for the Lean proof build, its dependency pins and PDF generation.

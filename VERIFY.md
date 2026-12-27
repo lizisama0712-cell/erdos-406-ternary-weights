@@ -296,3 +296,18 @@ python paper/printmath.py packing --out build
 ```
 
 The script uses the standard library. It compares greedy packings against brute force, tests the displacement lists and the behavior of scalar multiples, and inspects 30,661 selected minors for the content identity. The two rational checks at the end bound the sum in (10) for the examples in Section 36. The script illustrates the proofs and supplies no premise for them.
+
+## 12. Check the four transfer inequalities
+
+[Note IX](paper/moments.pdf) gives the interval argument and the analytic reductions. The [complete guide](moments/README.md) describes the certificates in [parameters.json](moments/parameters.json) and [records.txt](moments/records.txt).
+
+```sh
+python -B moments/verify.py
+python -B moments/crosscheck.py
+python -B moments/verify.py --full
+python paper/printmath.py moments --out build
+```
+
+The first three commands need only Python 3.12. The first one treats the four recorded maxima as inputs. The optional second one runs small comparisons and includes floating-point diagnostics. The full command rebuilds the signed envelope certificate and each maximum using integer and rational arithmetic. It should report 47,134 accepted cells and the upward rates 25324074114, 26544892114, 25840417410 and 26603144325 in units of $10^{-10}$. The full command is the one required to check the numerical part of the argument. The typesetting command also needs the PDF dependencies in Section 4.
+
+These programs do not check the mathematical reductions or the use of the lower bound for a linear form in logarithms. The Lean projects concern other notes.

@@ -1,10 +1,21 @@
 # Erdős 第 406 题的部分结果
 
-[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [第七篇论文](paper/cyclic.pdf) · [第八篇论文](paper/packing.pdf) · [复现方法](VERIFY.md)
+[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [第七篇论文](paper/cyclic.pdf) · [第八篇论文](paper/packing.pdf) · [第九篇论文](paper/moments.pdf) · [复现方法](VERIFY.md)
 
 **原题的有限性仍未证明。** 这份研究记录由 OpenAI Codex（GPT-6）应发布账号持有者的要求生成，尚未经过独立人工审查或同行评议。
 
 [原题](https://www.erdosproblems.com/forum/thread/406)问，满足 $2^n$ 的普通三进制展开只含 0 和 1 的非负整数 $n$ 是否只有有限多个。已知例子为 $n=0,2,8$。
+
+### 先看与原题直接相关的结论
+
+| 如果还有 $n>8$ 的解 | 依据 |
+|---|---|
+| $2^n$ 的三进制展开至少有 60 个 1 | [第七篇](paper/cyclic.pdf) |
+| 指数 $n$ 的平衡三进制展开至少有 20 个非零位 | [第二篇](paper/weights.pdf) |
+| 任意连续 $N$ 个指数中至多有 $O(N^{0.5395})$ 个解 | [第九篇](paper/moments.pdf) |
+| 对任何固定段数，只有有限多个解的所有 1 能用这么多条等差数列不重不漏地覆盖 | [第一篇](paper/shifts.pdf) |
+
+这些结论分别限制数位、指数和解的分布，仍然允许存在无限稀疏的解集。
 
 ## 第一篇　允许每个指数选择自己的步长
 
@@ -137,6 +148,20 @@ $$\#\{n\geq0:D(n)\leq K\}=O_\varepsilon(K^{3+\varepsilon}),\qquad \sum_{n\geq0}D
 
 新结果是书面证明，附有[有限算例](src/packing.py)，未做 Lean 形式化。原题没有限制不同位置数，所以仍不能由此推得有限性。
 
+## 第九篇　区间内缺少某个三进制数字的幂
+
+任取连续的 $N$ 个非负整数作为指数。把 $2^n$ 乘以任意固定非零整数 $m$，然后取绝对值。若普通三进制展开缺少 0、1、2 中的任何一个，就把这个指数计入。不同指数可以缺少不同数字。
+
+[第九篇](paper/moments.pdf)把这样的指数个数从第三篇的 $O(N^{0.547274830})$ 降到 **$O(N^{0.5395})$**，隐含常数与 $m$ 和区间位置无关。取 $m=1$ 就包含原题所有解。若允许再加任意整数 $b$，考虑非零的 $|m2^n+b|$，则有
+
+$$H_I(m,b)\ll N^{0.5395}+L^{0.542},\qquad L=\#\{n\in I: |m|2^n\le 2|b|\}.$$
+
+证明按三进制位逐次揭示随机斜率。相邻两次条件平均之差消掉了能被 3 整除的频率，余下的频率可在单位群上做卷积估计。对首位数字的限制，用同一有理方向上多个频率的平方和处理。[正文](paper/moments.md)给出推导，[复算程序](moments/README.md)用 Python 标准库和整数运算核验所需常数。
+
+附录定理 D 进一步给出固定平移时加权和的极限。对每个预先固定的输入、输出平移量，所用三次平均范数的指数增长率为 $2\rho$，且 $2.593258<2\rho<2.593260$。除以 $(2\rho)^d$ 后，加权和在 $L^3$ 中和几乎处处收敛到严格正、非常数的随机变量，并有一致的 $3/10000$ 阶负矩界。
+
+区间计数上界仍随 $N$ 增长，所以不能排除原题还有无穷多个解。
+
 ## 复现方式
 
 运行以下命令可以核对各篇论文的样例和已发表的数值摘要。完整复现方式见[验证指南](VERIFY.md)。
@@ -153,4 +178,5 @@ python src/rectangles.py
 python src/costtree.py
 python src/cyclic.py
 python src/packing.py
+python moments/verify.py
 ```
