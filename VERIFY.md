@@ -218,3 +218,14 @@ The upward-rounded rates for $U,T,Z$ in units of $10^{-10}$ should be `268053584
 A regular record contains the family, alphabet, block length, slope count, mesh denominator, maximizing slope, endpoint index, rounded rate and the numerator and denominator for its $3h$-th power before taking the root. A joint record contains the slope, alphabet, $m$, mesh denominator, maximizing endpoint, rounded rate, the numerator of (18) over $10^{52}$ at 2.69 and two directed values $C_0(4),C_0(-4)$ scaled by $10^{16}$. All row indices start at zero.
 
 The written proof explains all uses of the finite inequalities. Verifying the programs does not establish the cited spacing theorem or mechanically check the analytic reductions. See the [calculation notes and credit](counting/NOTICE.md).
+
+## 7. Test the finite identities in Note IV
+
+[Two ends of the ternary expansion of a power of two](paper/twosided.pdf) uses [Bugeaud and Kaneko, Theorem 2.1](https://irma.math.unistra.fr/~bugeaud/travaux/NonzeroSunitsRev.pdf#page=4). No search data or Lean modules are assumed. The first command uses only the standard library. The second uses the PDF dependencies of Section 4.
+
+```sh
+python src/twosided.py
+python paper/printmath.py twosided --out build
+```
+
+On Python 3.12 the seeded checks include 3,600 signed lists, 5,768 retained progressions and 3,573 gaps in active lengths. The programs contain 84 uses whose lengths lie strictly inside unmarked gaps. Exact fractions are used to test both directions. These are finite examples. The general statements and the argument for their constants must be checked in the [manuscript](paper/twosided.md).

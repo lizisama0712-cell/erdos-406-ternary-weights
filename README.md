@@ -1,6 +1,6 @@
 # Partial results on Erdős problem 406
 
-[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [Reproduction](VERIFY.md)
+[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [Reproduction](VERIFY.md)
 
 **Status** — AI-generated, unrefereed research. The original finiteness question remains open.
 
@@ -94,9 +94,21 @@ The argument builds on [Ullberg, Mika and Nyx](https://github.com/hmzakat-byte/e
 
 The [full computation](counting/verify.py) uses NumPy. Its 26 recorded comparisons, all endpoint maxima and the continuous majorant can be checked offline. The infinite argument is a written proof.
 
+## IV. Reading the ternary expansion from both ends
+
+Let $\lambda(n)=\log n/\log\log n$ for $n\geq3$. Write $w$ for balanced ternary weight. Using a real and a 3-adic estimate for logarithms from [Bugeaud and Kaneko, Theorem 2.1](https://irma.math.unistra.fr/~bugeaud/travaux/NonzeroSunitsRev.pdf#page=4), we prove
+
+$$
+\min_{b\in\mathbb Z,\ b\ne0}\left(w(b)+w(2^n b)\right)\geq (2-o(1))\lambda(n),\qquad D(n)\geq(2-o(1))\lambda(n).
+$$
+
+Here $b$ and the shift defining $D$ can be chosen separately for every $n$. The proof forces nonzero digits at geometrically separated distances from each end of at least one of the two words. It counts distinct contributing terms even when one word is short.
+
+If a clean power has a partition of its ones into $h$ progressions using $u$ distinct steps, then $h+u\geq(1-o(1))\lambda(n)$. The [paper](paper/twosided.pdf) and its [source](paper/twosided.md) also give bounds for descriptions using concatenation and unrestricted repetition (Theorem 6) and for rational ratios in any integer base (Theorem 7). These are asymptotic lower bounds. They do not require a digit 2.
+
 ## Inspect or reproduce
 
-The [source of Note I](paper/shifts.md) is readable without a PDF viewer. These short checks for the three notes need only Python 3.12 with its standard library.
+The [source of Note I](paper/shifts.md) is readable without a PDF viewer. These short checks for the four notes need only Python 3.12 with its standard library.
 
 ```sh
 python src/charges.py
@@ -104,6 +116,7 @@ python src/shifts.py
 python src/examples.py
 python src/audit.py results
 python counting/verify.py
+python src/twosided.py
 ```
 
 See [VERIFY.md](VERIFY.md) for the Lean proof build, its dependency pins and PDF generation.

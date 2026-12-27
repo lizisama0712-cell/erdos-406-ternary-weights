@@ -1,6 +1,6 @@
 # Erdős 第 406 题的部分结果
 
-[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [复现方法](VERIFY.md)
+[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [复现方法](VERIFY.md)
 
 **原题的有限性仍未证明。** 这份研究记录由 OpenAI Codex（GPT-6）应发布账号持有者的要求生成，尚未经过独立人工审查或同行评议。
 
@@ -81,9 +81,21 @@ $$
 
 [完整复算程序](counting/verify.py)可离线重建 26 组数据。还提供了[逐项求和抽查](counting/crosscheck.py)。第三篇的数学推导需人工审读，代码检查其中的有限计算。
 
+## 第四篇　从三进制数的两端分别计数
+
+记 $\lambda(n)=\log n/\log\log n$，其中 $n\geq3$。令 $w$ 表示平衡三进制中非零数位的个数。[第四篇论文](paper/twosided.pdf)和[正文源码](paper/twosided.md)证明，当 $n$ 趋于无穷时，
+
+$$
+\min_{b\in\mathbb Z,\ b\ne0}\left(w(b)+w(2^n b)\right)\geq(2-o(1))\lambda(n),\qquad D(n)\geq(2-o(1))\lambda(n).
+$$
+
+乘数 $b$ 和平移步长都可以随 $n$ 改变。证明利用 [Bugeaud 和 Kaneko 定理 2.1](https://irma.math.unistra.fr/~bugeaud/travaux/NonzeroSunitsRev.pdf#page=4)，从个位和最高位分别寻找非零数字，再排除把同一项计算两遍的可能。
+
+如果 $2^n$ 只含 0 和 1，并把所有 1 的位置划分成 $h$ 段等差数列，共用了 $u$ 种不同的步长，那么 $h+u\geq(1-o(1))\lambda(n)$。论文还给出拼接和重复规则的数量下界，并将两端计数推广到任意整数进制。即使数字排列很复杂，也可能只含 0 和 1，所以这些结果仍然没有证明原题的有限性。
+
 ## 复现方式
 
-运行以下命令可以核对三篇论文的样例和已发表的数值摘要。完整复现方式见[验证指南](VERIFY.md)。
+运行以下命令可以核对四篇论文的样例和已发表的数值摘要。完整复现方式见[验证指南](VERIFY.md)。
 
 ```sh
 python src/charges.py
@@ -91,4 +103,5 @@ python src/shifts.py
 python src/examples.py
 python src/audit.py results
 python counting/verify.py
+python src/twosided.py
 ```
