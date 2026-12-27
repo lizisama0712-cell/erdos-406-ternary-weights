@@ -1,6 +1,6 @@
 # Partial results on Erdős problem 406
 
-[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [Reproduction](VERIFY.md)
+[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [VII. Ones](paper/cyclic.pdf) · [Reproduction](VERIFY.md)
 
 **Status** — AI-generated, unrefereed research. The original finiteness question remains open.
 
@@ -130,6 +130,14 @@ The key statement is [Theorem 7](paper/rectangles.pdf). The levels $k_i=1+v_3(d_
 
 The [manuscript](paper/rectangles.md) distinguishes restrictions on ordinary powers from constructions for general products. The [finite checks](src/rectangles.py) test examples and algebraic identities. There is no search assumption in the proof. An infinite set could avoid all large cubes.
 
+## VII. How many ones would another clean power need?
+
+**At least 60.** In fact if $n>8$ and just the lowest 19 ternary digits of $2^n$ are clean, its ordinary digit sum is at least 60. Each digit 2 above that prefix contributes two. Thus the only powers of two that are sums of at most 59 distinct powers of three are $1,4,256$.
+
+This improves the threshold 56 in [Camarero Vera's Result III](https://github.com/Shagai/erdos406-results/tree/bb4b97e06f0b8496c425025b61de256548f50c266163e450b9d39b4be0434138/results/003-56-ones). We retain his periods and construct a tree of normalized rotations. For the periods in the search, [Theorem 3](paper/cyclic.pdf) proves that the new cost is exactly the least digit sum forced by the congruences. The other direction of the proof constructs a matching positive integer with only zeros and ones. Theorem 5 shows why this conclusion needs a hypothesis on the lengths.
+
+For the budget 58, the last stage tested 66,310,782,142 exponent classes. Of these, 35 passed the individual test and none passed the combined test. The [paper](paper/cyclic.md) gives the cover of all exponents, [code](src/cyclic.c) and [counts](results/cyclic.csv). For each of the [35 last candidates](results/terminal58.csv) you can recompute the individual and joint costs directly in Python, without enumerating the other classes. Full verification of Theorem 1 requires the finite computation. There is no upper bound on the number of ones here, so the original finiteness question remains open.
+
 ## Inspect or reproduce
 
 The [source of Note I](paper/shifts.md) is readable without a PDF viewer. The following short checks need only Python 3.12 with its standard library.
@@ -143,6 +151,8 @@ python counting/verify.py
 python src/twosided.py
 python src/blocks.py
 python src/rectangles.py
+python src/costtree.py
+python src/cyclic.py
 ```
 
 See [VERIFY.md](VERIFY.md) for the Lean proof build, its dependency pins and PDF generation.

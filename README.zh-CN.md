@@ -1,6 +1,6 @@
 # Erdős 第 406 题的部分结果
 
-[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [复现方法](VERIFY.md)
+[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [第七篇论文](paper/cyclic.pdf) · [复现方法](VERIFY.md)
 
 **原题的有限性仍未证明。** 这份研究记录由 OpenAI Codex（GPT-6）应发布账号持有者的要求生成，尚未经过独立人工审查或同行评议。
 
@@ -117,6 +117,14 @@ $$h=O_r\left((\log(2N))^{1/r}\right).$$
 
 [正文](paper/rectangles.md)给出数学证明。[示例程序](src/rectangles.py)检查具体数字、进位反例和群环恒等式。无穷集合仍可能避开这种大规模加法结构，所以有限性问题仍然开放。
 
+## 第七篇　新解的三进制展开至少有多少个 1
+
+**至少 60 个。** 更一般地，如果 $n>8$，且 $2^n$ 的最低 19 位三进制数字不含 2，那么整个数的普通三进制数字和至少为 60。高位每出现一个 2 就计入两次。因此，用不超过 59 个互不相同的 3 的非负整数次幂相加，能得到的 2 的幂只有 $1,4,256$。
+
+[Camarero Vera 的结果 III](https://github.com/Shagai/erdos406-results/tree/bb4b97e06f0b8496c425025b61de256548f50c266163e450b9d39b4be0434138/results/003-56-ones) 给出的下界是 56。我们沿用其中的周期和两次低位截取，改用树形结构合并不同周期的进位信息。[论文定理 3](paper/cyclic.pdf)证明，对这里选取的周期，新公式恰好给出同时满足余数条件所需的最小数字和。定理 5 也给出无法这样合并的反例。
+
+假设数字和至多为 58，最后一层共检查 66,310,782,142 个指数剩余类。其中 35 个通过单项检查，合并条件后剩余 0 个。[正文](paper/cyclic.md)给出为什么能覆盖所有指数的证明，仓库提供[穷举代码](src/cyclic.c)和[计数表](results/cyclic.csv)。用 Python 可以逐一复算[这 35 个候选类的两种代价](results/terminal58.csv)，无需重跑整个搜索。定理 1 依赖这次有限计算。若存在无穷多个解，其数字和可以不断变大，所以下界仍未证明有限性。
+
 ## 复现方式
 
 运行以下命令可以核对各篇论文的样例和已发表的数值摘要。完整复现方式见[验证指南](VERIFY.md)。
@@ -130,4 +138,6 @@ python counting/verify.py
 python src/twosided.py
 python src/blocks.py
 python src/rectangles.py
+python src/costtree.py
+python src/cyclic.py
 ```

@@ -251,3 +251,37 @@ python paper/printmath.py rectangles --out build
 ```
 
 The Python program uses just the standard library. It checks 16,129 ordered subset pairs at depth three, several larger product rectangles, all subset products in four finite-window constructions, a full integer example with a nonzero third-order carry, a ten-trit example involving powers of two, and ordered factorizations in the group ring of permutations of four objects. It does not implement the limiting argument or compute the asymptotic constants.
+
+## 10. Verify ordinary ternary digit sums
+
+[Note VII](paper/cyclic.pdf) uses the original clean-prefix and cyclic price tests from [Camarero Vera, Result III](https://github.com/Shagai/erdos406-results/tree/bb4b97e06f0b8496c425025b61de256548f50c266163e450b9d39b4be0434138/results/003-56-ones) for the baseline row. The higher budgets use the tree comparison of Sections 4–5 and 11 of [the manuscript](paper/cyclic.md). Theorem 1 is a computer-assisted exclusion. Theorems 3 and 5 have written proofs independent of the calculation.
+
+The short checks use Python 3.12 and its standard library. `costtree.py` compares all 143,929 residue classes in six examples with a shortest-path computation. The arithmetic check `cyclic.py` verifies exact integer identities and counters. It also reconstructs the [35 terminal cases](results/terminal58.csv) with ordinary modular exponentiation, verifying both prices and both prefix cuts. The exponent representative is $t+jC+iD+F$ in the notation of Section 14. The exhaustive and sample checks below additionally need GCC or Clang with unsigned and signed 128-bit integer support. Build the probe as its own translation unit. It includes the main source.
+
+```sh
+mkdir -p build
+python src/costtree.py
+python src/cyclic.py
+cc -O3 -std=c17 -DCYDETAIL src/cyclic.c -o build/cyclic
+cc -O3 -std=c17 -DCYFAST -DCYSCREEN -DCYDETAIL src/cyclic.c -o build/cyclic-fast
+cc -O3 -std=c17 -DCYDETAIL src/cyclic_probe.c -o build/cyclic-probe
+cc -O3 -std=c17 -DCYFAST -DCYSCREEN -DCYDETAIL src/cyclic_probe.c -o build/cyclic-probe-fast
+python src/cyclic.py --probe build/cyclic-probe
+python src/cyclic.py --probe build/cyclic-probe-fast
+python paper/printmath.py cyclic --out build
+```
+
+The probes use 2,048 deterministic cases per mode. They compare the C intermediates to Python integer modular exponentiation, explicit phase sums and tree prices. Tests include the zero exponent residue and representatives before the eventual power periods start. The probes share code with the enumerator. The Python computations are separate.
+
+For a **full replay**, choose either executable below. Each command runs all rows serially. The large budgets can take hours. `--budget 58` restricts the full check to the highest row.
+
+```sh
+python src/cyclic.py --replay build/cyclic-fast
+python src/cyclic.py --replay build/cyclic
+```
+
+The optional `CYDETAIL` flag emits each individual success. The Python replay compares these records at budget 58 when present. The `CYFAST` flag uses direct multiplication by each lift factor, and the optional `CYSCREEN` with that flag tests a lower bound from 18 trits before evaluating the full price. Sections 20 and 20.1 justify these two changes.
+
+The positional C arguments are the digit sum budget, inclusive beginning and exclusive end of the interval inside $[0,1062882)$, and an optional baseline switch. The row with budget 54 uses switch 1. All others use 0. To combine disjoint shards, keep the fixed budget and switch, add the event counts in the `total` and `low19` lines, and take the least of the `minimum` entries. The sentinel 500 means that a shard never reached the last loop.
+
+For each budget the search tries 66,430 children at 72, 22,607 at 78, 1,558 at 54, 64 clean extensions per retained class, then 757 children at 108. `hits108` counts successes for the last individual test and `pass108` counts final survivors. `minimum` is conditional on reaching that stage. The CSV is a record of the computation. To check the absence of missing children one must run the full progression and audit the implementation and its mathematical reduction. Neither the counter identities nor the samples alone give that conclusion.
