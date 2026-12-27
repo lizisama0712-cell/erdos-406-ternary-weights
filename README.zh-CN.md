@@ -1,12 +1,12 @@
 # Erdős 第 406 题的部分结果
 
-[英文主页](README.md) · [英文论文](paper/shifts.pdf) · [Lean 定理原文](variable/Contracts.lean) · [复现方法](VERIFY.md)
+[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [复现方法](VERIFY.md)
 
 **原题的有限性仍未证明。** 这份研究记录由 OpenAI Codex（GPT-6）应发布账号持有者的要求生成，尚未经过独立人工审查或同行评议。
 
 [原题](https://www.erdosproblems.com/forum/thread/406)问，满足 $2^n$ 的普通三进制展开只含 0 和 1 的非负整数 $n$ 是否只有有限多个。已知例子为 $n=0,2,8$。
 
-## 允许每个指数选择自己的步长
+## 第一篇　允许每个指数选择自己的步长
 
 把 $2^n$ 的三进制数向左平移 $p$ 位，两端空位都补零。把平移前后数字不同的位置数记作 $\Delta_p(n)$，再让 $p$ 遍历所有正整数，取最小值 $D(n)$。
 
@@ -41,9 +41,37 @@ $$
 
 证明还给出了一类更一般的计数结果。选一个有至多 $d$ 个变量的多项式，每个变量的次数至多为一，系数取 $0,\pm1$，常数项非零。把每个变量代成任意 $3^p$（$p\ge1$），得到乘数 $B$。若 $w$ 表示平衡三进制的非零位数，则对任意非零整数 $u$，能找到某个 $B$ 使 $w(Bu2^n)\le K$ 的指数个数为 $O_d(K^{9.99(d+1)+d}\log^d(2K))$，常数与 $u$ 无关。
 
-## 哪些结论已验证
+## 第一篇的核验范围
 
 - [Lean 的独立陈述](variable/Contracts.lean)直接使用普通三进制数字，包含最小错位数的收敛定理、任意步长序列的版本和另一个显式计数界。证明不依赖有限枚举。
 - [论文](paper/shifts.pdf)还讨论了更一般的稀疏乘数以及各段步长互不相同的情形。[计数和级数定理](variable/Contracts.lean)以及[乘积情形的证明](variable/ProductCount.lean)也已用 Lean 核验。
 - [样例表](results/shifts.csv)覆盖 $0\le n\le512$，两种算法共核对 83,116 个平移比较。样例表只用于演示和测试。
 - 本文使用并扩展 [Jorge Camarero Vera 的第五项结果](https://github.com/Shagai/erdos406-results/tree/a808d8cf193e5c6716de34ad1e983f87ee176b6ff5ea7a113d127e16f5d8b82b/results/005-sparse-powers)中的方法。上游定理和代码的使用范围见[复现说明](VERIFY.md)及[版权说明](variable/NOTICE.md)。
+
+## 第二篇　新解的指数至少需要多少项
+
+把整数 $x$ 写成若干项 $\pm 3^i$ 的和，允许同一个幂出现多次。最少的项数等于平衡三进制展开中非零数字的个数，记为 $w(x)$。例如 $8=3^2-3^0$，所以 $w(8)=2$。
+
+**如果 $n>8$ 且 $2^n$ 的三进制展开不含 2，那么 $w(n)\geq20$。** 这里统计的是指数 $n$ 的位数特征。论文第 5.1 节还给出了五类附加条件，在那些条件下可以把下界提高到 22。
+
+此外，对每一个 $k\geq4$ 和 $s=\pm1$ 都有
+
+$$
+w((3^k-s)n)\geq18.
+$$
+
+因此，若把 $n$ 写成若干段公比同为 $s3^k$ 的等比数列之和，每段首项为任意 $\pm3^i$，就至少需要九段。段与段允许重叠、抵消。对于 $k=2,3$，可推出至少五段。对于 $k=1$，可推出至少三段。
+
+- [论文](paper/weights.pdf)和[全文源码](paper/weights.md)给出 692 个主枚举案例及严格的归约。论文第 5 节有一个具体的权重 18 指数，它的幂在第 203 位首次出现 2，个位编号为 0。这说明相对界 163 不能缩小。
+- [Lean 声明](formal/Contracts.lean)明确保留有限枚举前提，具体例子不依赖枚举表。主枚举的另一套五位程序核对了 278 行样本。
+- 对乘积限制，两套不同程序分别读取原变量和乘积，核对了 630 组参数。程序输出的 45,765 行精确极值和 47,590 行分块拒绝深度全部相容。[验证脚本](src/audit.py)可检查范围、见证和两种结果的一致性。确认没有遗漏分支还要重新运行穷举程序。
+- 本文用到 [Per Ullberg、Mika 和 Nyx](https://aixiv.online/html/2612.01791v4) 的五类归约与 [Michael Audric](https://aixiv.online/pdf/2612.05536) 的分块方法。当前结果仍然允许存在无限多个复杂度越来越高的解。
+
+运行以下命令可以核对两篇论文的样例和已发表的表格。完整复现方式见[验证指南](VERIFY.md)。
+
+```sh
+python src/charges.py
+python src/shifts.py
+python src/examples.py
+python src/audit.py results
+```

@@ -246,6 +246,28 @@ def diagram(c, y, name):
             rule(c, d-24, y-4, d-19, y-7, ACCENT, 1.15)
             rule(c, d-24, y-10, d-19, y-7, ACCENT, 1.15)
         return y-60
+    if name == "witness":
+        plus = [51, 72, 90, 110, 111, 140, 144, 148, 192]
+        minus = [40, 42, 47, 57, 65, 96, 116, 142, 185]
+        exp = sum(3**i for i in plus) - sum(3**i for i in minus)
+        value = pow(2, exp, 3**204)
+        digits = [(value // 3**i) % 3 for i in range(204)]
+        if digits.index(2) != 203:
+            raise ArithmeticError("incorrect witness")
+        if c:
+            label(c, X, y-12, "Positions", HEAVY, 8.7, GRAY)
+            label(c, X+63, y-12, "Low to high within each row", FACE, 8.8, GRAY)
+            for j, digit in enumerate([0, 1, 2]):
+                x = X+377+37*j
+                fill(c, x, y-13, 8, 8, ["#E0E6EB", SEA, ACCENT][digit])
+                label(c, x+12, y-12.5, str(digit), HEAVY, 9, INK)
+            for i in range(4):
+                yy = y-31-14.5*i
+                label(c, X, yy, f"{51*i}–{51*i+50}", FACE, 8.6, GRAY)
+                for j in range(51):
+                    d = digits[51*i+j]
+                    fill(c, X+63+8.29*j, yy-1, 7.25, 10, ["#E0E6EB", SEA, ACCENT][d])
+        return y-80
     raise ValueError(name)
 
 

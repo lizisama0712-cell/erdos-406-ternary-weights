@@ -96,3 +96,96 @@ python paper/printmath.py shifts --out build
 ```
 
 This writes `build/shifts.pdf`. Font and rendering library versions can affect the bytes of a regenerated PDF.
+
+## 5. Check the restrictions on exponents
+
+[Note II](paper/weights.pdf) and its [source](paper/weights.md) use separate formal and computational evidence. Use Python 3.12 or later for the table scripts.
+
+```sh
+python src/examples.py
+python src/audit.py results
+python src/check.py results/direct.csv
+```
+
+The examples check the exponent with first 2 at position 203, four members of the stable family from §5.1 and the sharp tail example from §11.1. The audit uses Python integers to recover each recorded extremizer and test its budget and first failing digit. It checks that the listed valuations cover every required case for the primary tests and that the five-trit depths agree at all supplied comparisons. Command-line options `--only direct`, `--only radius` and `--only fold` select one part of the audit. In particular the direct option also checks the ten stable representatives at budget twenty.
+
+| Files | Meaning and scope |
+| --- | --- |
+| [direct.csv](results/direct.csv) | All 692 six-trit tests for the weight-eighteen cutoff. Maximum relative index 162. |
+| [crossdirect.csv](results/crossdirect.csv) | A separate five-trit check of 278 rows. All representatives, center 0 through 157 and center -1 through 114. |
+| [stable20.csv](results/stable20.csv) | Two representatives per center. These establish the five large-valuation exclusions in §5.1. |
+| [radius.csv](results/radius.csv) and [crossradius.csv](results/crossradius.csv) | All 266 six-trit and 281 five-trit tests on the normalized tail with budget eight. |
+| [four.csv](results/four.csv) and [fold.csv](results/fold.csv) | All 630 required short-step configurations starting at four, with 45,765 and 47,590 valuation rows. Maximum relative index 147. |
+
+Only a completed exhaustive search supplies the upper bound on each extremum. In particular, success of the audit alone cannot rule out a missed branch. The independent algorithms share the mathematical normalization. The five-trit code uses a different coordinate for the product test. The `last` column is a zero-based index relative to position $r+1$. The `through` column is a length. Formula (12) converts between them. The remaining counters are for diagnosis.
+
+### Lean 4.24.0
+
+Use the toolchain file in [formal](formal/lean-toolchain), with Mathlib at `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` and the transitive pins in [its manifest](formal/lake-manifest.json).
+
+```sh
+cd formal
+lake exe cache get
+lake build
+lake env lean Contracts.lean
+cd ..
+```
+
+[Contracts.lean](formal/Contracts.lean) exposes six audited statements. The local run used cached, pinned dependency checkouts, a successful 810-job Lake build and separate elaboration of this file. Each of `exponent`, `local_exponent`, `segment`, `covered_simultaneous`, `stable_exponent` and `fixed_example` reports only `propext`, `Classical.choice` and `Quot.sound`.
+
+- `DirectData 163` states the finite exclusions at weight eighteen.
+- `RadiusData` and `RangeData 216 148` suffice for the product and segment claims at steps starting at four. The generic implication with the stronger premise `FoldData` is also available in [Reduction.lean](formal/Reduction.lean). This version does not use that premise or claim the same bound at steps one to three.
+- `StableTwenty` states ten exclusions at the two stable representatives. The per-center cutoffs are 169, 142, 143, 162, 155 in the order $0,2,8,-1,-3$.
+- `fixed_example` uses no finite search hypothesis. [Witness.lean](formal/Witness.lean) verifies modular powering and the digits.
+
+For the other statements the finite hypotheses remain in the types. The kernel has not certified execution of the C programs. The argument for the smaller steps in §11.1 is in the manuscript.
+
+### Rebuild and test the search programs
+
+The following example uses GCC or Clang on a 64-bit platform with 8-bit bytes, 32-bit `int`, 64-bit `long long` and signed `__int128`. Use a fresh build directory.
+
+```sh
+mkdir -p build/bin
+cc -O3 -std=c17 -DSWITCH=5 src/sieve.c -o build/bin/sieve
+cc -O3 -std=gnu17 src/paired.c -o build/bin/paired
+cc -O3 -std=gnu17 src/prefix.c -o build/bin/exact
+cc -O3 -std=gnu17 src/fold.c -o build/bin/fold
+python src/small.py build/bin/fold --prefix build/bin/exact --weight 4
+python src/run.py build/bin/sieve build/small --weight 5 --jobs 1
+python src/check.py build/small/all.csv --brute
+```
+
+The small comparisons use direct Python digit recursion and modular powering. The recorded run covered 1,325 parameter choices at budget four and 94 cases at budget five. The recorded C builds used Clang with the same arithmetic parameters on Windows, with minimal declarations in place of missing C headers. For the weight-twenty representative rows at center -3 the optional two-block pruning is used. The other six-trit rows use the ordinary program.
+
+### Replay exactly the published rows
+
+[replay.py](src/replay.py) invokes the relevant executable for each specified row. It generates the five-trit constants in a temporary directory as needed. The five-trit tables use up to a few hundred megabytes of temporary space. For a short test run
+
+```sh
+python src/replay.py build/bin radius --start 1 --count 3
+python src/replay.py build/bin crossradius --start 1 --count 5
+python src/replay.py build/bin four --start 45765
+python src/replay.py build/bin fold --start 47590
+```
+
+The following loop is the expensive part and can take many CPU-hours. It is single-process. Use `--start` and `--count` to check a range of one-based data rows. It fails on the first disagreement, including counters.
+
+```sh
+for name in direct crossdirect stable20 radius crossradius four fold
+do
+  python src/replay.py build/bin "$name" || exit 1
+done
+python src/audit.py results
+```
+
+To derive fresh case ranges from the representative tests, the drivers below create checkpoints in their output folders. Give each run an unused directory. Reusing a directory accepts existing case files and is useful only for resuming a run of the same code and parameters. The direct five-trit command here requests the full cross-check, including cases outside the sample in this version.
+
+```sh
+python src/run.py build/bin/sieve build/d18 --weight 18 --jobs 1
+python src/radius.py build/bin/sieve build/radius
+python src/exact.py build/bin/exact build/four --first 4 --jobs 1
+python src/campaign.py build/bin/fold build/fold --first 4 --chunk 3 --jobs 1
+python src/campaign.py build/bin/fold build/crossradius --mode radius --jobs 1
+python src/campaign.py build/bin/fold build/crossdirect --mode direct --chunk 1 --jobs 1
+python paper/printmath.py weights --out build
+```

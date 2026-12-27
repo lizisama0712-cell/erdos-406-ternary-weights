@@ -1,12 +1,12 @@
 # Partial results on Erdős problem 406
 
-[中文说明](README.zh-CN.md) · [Paper](paper/shifts.pdf) · [Lean statements](variable/Contracts.lean) · [Reproduction](VERIFY.md)
+[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [Reproduction](VERIFY.md)
 
 **Status** — AI-generated, unrefereed research. The original finiteness question remains open.
 
 [Erdős problem 406](https://www.erdosproblems.com/forum/thread/406) asks whether only finitely many exponents $n\geq0$ have the property that every ordinary ternary digit of $2^n$ belongs to $\{0,1\}$. Call such a power clean. The exponents $0,2,8$ give the familiar examples.
 
-## Counting powers of two with few mismatches under a ternary shift
+## I. Counting powers of two with few mismatches under a ternary shift
 
 Extend the ternary digits $b_i(n)$ of $2^n$ by zero in both directions. For a positive shift $p$, count changes at every position, including both ends. Let
 
@@ -48,7 +48,7 @@ $$
 
 uniformly in $u$. The inverse moment of order $10+11d$ of the least such weight is uniformly bounded. The allowed class includes products with at most $d$ nonconstant terms in total across their factors.
 
-## Evidence
+## Formal evidence for Note I
 
 | Statement | Verification |
 | --- | --- |
@@ -60,13 +60,35 @@ uniformly in $u$. The inverse moment of order $10+11d$ of the least such weight 
 
 The Lean results above use no finite enumeration tables. The proof adapts the packing method of [Jorge Camarero Vera, Result V](https://github.com/Shagai/erdos406-results/tree/a808d8cf193e5c6716de34ad1e983f87ee176b6ff5ea7a113d127e16f5d8b82b/results/005-sparse-powers), which treats fixed and bounded shifts. The low-word argument removes the shift bound. Its dependencies and the [third-party notice](variable/NOTICE.md) are included in the verification guide.
 
+## II. How many signed powers of three must an exponent use?
+
+For an integer $x$, write $w(x)$ for the number of nonzero digits in balanced ternary, with digits $-1,0,1$. This equals the minimum number of terms $\pm3^i$ needed to sum to $x$, including representations with repeated powers.
+
+**If $n>8$ and $2^n$ is clean then $w(n)\geq20$.** The bound rises to 22 in the large-valuation classes of §5.1. Here the weight refers to the exponent $n$. These results use exhaustive finite tests. The weight-eighteen exclusion uses 692 cases and a sharp offset of 163 from a normalized valuation $r$.
+
+There is also a restriction on repeated blocks. For every $k\geq4$ and $s\in\{-1,1\}$ we obtain
+
+$$
+w((3^k-s)n)\geq18.
+$$
+
+In particular any signed sum of geometric segments with a common ratio $s3^k$ representing such an $n$ uses at least nine segments. The argument yields lower bounds of five segments at $k=2,3$ and three at $k=1$. For $k\geq163$ the weight bound is at least 34.
+
+- The [manuscript](paper/weights.pdf) and [source](paper/weights.md) describe the five centers, a sharp example, both product searches and the ranges tested.
+- [Lean statements](formal/Contracts.lean) have explicit finite premises for the exclusions. The example with its first 2 at position 203 is checked without those premises.
+- The six-trit weight-eighteen computation is complete. A five-trit check covers a stated sample of 278 rows. Two product programs agree across 630 configurations. The [table audit](src/audit.py) checks coverage, witnesses and agreement. To check exhaustiveness, rerun the [enumerators](src/replay.py).
+
+This extends the methods of [Per Ullberg, Mika and Nyx](https://aixiv.online/html/2612.01791v4) and [Michael Audric](https://aixiv.online/pdf/2612.05536). The bounds on exponents in Note II and the counting statements for the ternary words of powers in Note I have different hypotheses and proofs.
+
 ## Inspect or reproduce
 
-The [source manuscript](paper/shifts.md) is readable without a PDF viewer. The two small Python checks need only the standard library.
+The [source of Note I](paper/shifts.md) is readable without a PDF viewer. These short checks for the two notes need only Python 3.12 with its standard library.
 
 ```sh
 python src/charges.py
 python src/shifts.py
+python src/examples.py
+python src/audit.py results
 ```
 
 See [VERIFY.md](VERIFY.md) for the Lean proof build, its dependency pins and PDF generation.

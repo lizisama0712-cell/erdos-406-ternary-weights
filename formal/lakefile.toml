@@ -1,0 +1,13 @@
+name = "ternary406"
+version = "1.0.0"
+defaultTargets = ["Ternary406"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "Ternary406"
+roots = ["Ternary406", "Weight", "Lift", "Reduction", "Local", "Witness", "Higher", "Product", "Simultaneous"]
