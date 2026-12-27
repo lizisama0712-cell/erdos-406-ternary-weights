@@ -1,0 +1,15 @@
+name = "variable_shifts"
+version = "1.0.0"
+defaultTargets = ["VariableShift"]
+
+[[require]]
+name = "ternary_406"
+path = ".upstream/cv/results/005-sparse-powers/lean"
+
+[[lean_lib]]
+name = "VariableShift"
+roots = [
+  "VariableShift", "LowWord", "WindowCount", "DyadicShift", "Unbounded",
+  "Cropped", "LocalOrbit", "Margins", "Boundary", "WeightedLocal",
+  "LocalCount", "StrongCount", "Converges"
+]

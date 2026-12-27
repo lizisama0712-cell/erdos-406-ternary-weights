@@ -1,0 +1,86 @@
+# Reproducing the partial results on Erdős problem 406
+
+The formal statements, computational examples and written proofs have different scopes. This file records the commands and the boundary of each check. All paths start at the repository root unless a command first changes directories.
+
+## 1. Check the published files
+
+The manifest lists the SHA-256 digest of each published file except the manifest itself. The text files use LF line endings. With GNU coreutils run
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+The digests detect differences from the published snapshot. To identify the snapshot, also record `git rev-parse HEAD`.
+
+## 2. Inspect the proof of the shift theorem
+
+Start with [variable/Contracts.lean](variable/Contracts.lean). It uses the literal list `Nat.digits 3 (2^n)`, least significant digit first. Prepending `p` zeroes implements multiplication by $3^p$. Both lists are read with a default of zero. The range of the longer list therefore includes every possible mismatch. The minimum is attained and strictly positive.
+
+| Statement | Meaning |
+| --- | --- |
+| `best_shift_series` | A positive, attained minimum over all positive shifts has summable inverse 21st powers |
+| `arbitrary_shifts` | The same summability holds for every choice of a positive shift for each exponent |
+| `all_shifts` | An independent explicit upper bound for the size of the union over all positive shifts, including $K=0$ |
+
+Use Python 3, Git with SHA-256 object support and [Lean through elan](https://leanprover-community.github.io/get_started.html). A short checkout path helps on Windows. Run these commands in order.
+
+```sh
+cd variable
+python upstream.py
+lake exe cache get
+lake build
+lake env lean Contracts.lean
+cd ..
+```
+
+The first command after `cd` fetches a sparse checkout into `variable/.upstream/cv`. The upstream repository uses Git's SHA-256 object format. The script checks the commit, Lean source tree and working copy. Rerunning it leaves a matching checkout in place and reports a mismatch for a modified source tree. The local dependency in `lakefile.toml` points to that directory. The [Mathlib cache](https://github.com/leanprover-community/mathlib4/tree/master/Cache) step saves compilation time and can be omitted when building from source. The last Lean command checks the external statements separately from the library build.
+
+### Recorded versions
+
+- Lean 4.36.0, selected by `variable/lean-toolchain`. The preparation script was tested with Python 3.12 and Git 2.56.1.windows.2.
+- [Jorge Camarero Vera, Result V](https://github.com/Shagai/erdos406-results/tree/a808d8cf193e5c6716de34ad1e983f87ee176b6ff5ea7a113d127e16f5d8b82b/results/005-sparse-powers) at `a808d8cf193e5c6716de34ad1e983f87ee176b6ff5ea7a113d127e16f5d8b82b`. See the [copyright notice](variable/NOTICE.md).
+- Upstream Lean tree `b241c4f5dcfd56ff345bc417691527eacdb9e45326ef16a0f79111a74ca1b077`.
+- Matveev at `4ecdc9f1dc6bac40a7f61ca41f620b176704e550` and Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. All transitive pins appear in [lake-manifest.json](variable/lake-manifest.json).
+
+The recorded local build used a fresh upstream checkout and Lake's `--packages` option for existing local checkouts of Matveev, Mathlib and their dependencies at the locked revisions. The cache download step was unnecessary there. This is a build with reused dependencies. Import warnings about the module system can occur in this configuration.
+
+### Expected audit output
+
+```text
+'all_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'best_shift_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'arbitrary_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+These are the standard axioms for propositional extensionality, classical choice and quotient soundness. No search table, Python check or unproved premise about the digits of powers of two is used by these three theorems. A kernel check concerns the stated propositions. It does not establish novelty or verify every passage of the prose.
+
+### Guide to the source
+
+1. [LowWord](variable/LowWord.lean), [WindowCount](variable/WindowCount.lean), [DyadicShift](variable/DyadicShift.lean) and [Unbounded](variable/Unbounded.lean) implement the bound of order $K^{22}\log(2K)$ in Theorem 6.
+2. [Cropped](variable/Cropped.lean) and [LocalOrbit](variable/LocalOrbit.lean) retain only packing centers that stay inside a moving low-digit boundary.
+3. [Margins](variable/Margins.lean), [Boundary](variable/Boundary.lean) and [WeightedLocal](variable/WeightedLocal.lean) handle contraction, terminal events and induction at exponent $999/100$.
+4. [LocalCount](variable/LocalCount.lean), [StrongCount](variable/StrongCount.lean) and [Converges](variable/Converges.lean) yield the count of order $K^{20.99}\log(2K)$ and Theorem 1.
+
+The more general product argument in Theorem 2, including the slightly smaller exponent $20.98$ on specialization, and Corollary 5 are written proofs. The Lean proof of Theorem 1 takes the separate route in Section 8 of the [paper](paper/shifts.pdf).
+
+## 3. Run the short arithmetic and example checks
+
+```sh
+python src/charges.py
+python src/shifts.py
+```
+
+Both use the Python standard library. The first checks the rational inequalities in Section 5, including an upper bound below $999/1000$ for the contraction sum. The second recomputes [the examples](results/shifts.csv) for $0\leq n\leq512$ and compares 83,116 shifts by direct padding and by counting overlaps. Shifts at least as large as the digit length have disjoint supports and all give the same score. The sample includes the first such shift in each row. Its clean exponents are $0,2,8$.
+
+To generate a longer sample, supply an unused output path, for instance `python src/shifts.py --last 600 --output sample600.csv`. The `balanced_weight_at_first_shift` column counts nonzero balanced trits of $(3^p-1)2^n$ at the smallest minimizing shift $p$.
+
+## 4. Typeset the manuscript
+
+The [Markdown source](paper/shifts.md) contains equations and page boundaries. The layout script generates the diagrams and embeds fonts from Matplotlib. In a Python 3.12 virtual environment run
+
+```sh
+python -m pip install -r paper/requirements.txt
+python paper/printmath.py shifts --out build
+```
+
+This writes `build/shifts.pdf`. Font and rendering library versions can affect the bytes of a regenerated PDF.

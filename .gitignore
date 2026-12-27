@@ -1,0 +1,9 @@
+.lake/
+.upstream/
+__pycache__/
+*.pyc
+*.o
+*.olean
+*.exe
+.venv/
+.DS_Store
