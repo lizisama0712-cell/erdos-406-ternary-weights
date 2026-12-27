@@ -112,7 +112,7 @@ The examples check the exponent with first 2 at position 203, four members of th
 | Files | Meaning and scope |
 | --- | --- |
 | [direct.csv](results/direct.csv) | All 692 six-trit tests for the weight-eighteen cutoff. Maximum relative index 162. |
-| [crossdirect.csv](results/crossdirect.csv) | A separate five-trit check of 278 rows. All representatives, center 0 through 157 and center -1 through 114. |
+| [crossdirect.csv](results/crossdirect.csv) | All 711 rows of the separate five-trit check, with valuation cutoffs 127 to 158. |
 | [stable20.csv](results/stable20.csv) | Two representatives per center. These establish the five large-valuation exclusions in §5.1. |
 | [radius.csv](results/radius.csv) and [crossradius.csv](results/crossradius.csv) | All 266 six-trit and 281 five-trit tests on the normalized tail with budget eight. |
 | [four.csv](results/four.csv) and [fold.csv](results/fold.csv) | All 630 required short-step configurations starting at four, with 45,765 and 47,590 valuation rows. Maximum relative index 147. |
@@ -178,7 +178,7 @@ done
 python src/audit.py results
 ```
 
-To derive fresh case ranges from the representative tests, the drivers below create checkpoints in their output folders. Give each run an unused directory. Reusing a directory accepts existing case files and is useful only for resuming a run of the same code and parameters. The direct five-trit command here requests the full cross-check, including cases outside the sample in this version.
+To derive fresh case ranges from the representative tests, the drivers below create checkpoints in their output folders. Give each run an unused directory. Reusing a directory accepts existing case files and is useful only for resuming a run of the same code and parameters. The two direct methods use different representatives and block widths. The 711 five-trit rows cover all valuations required by that method.
 
 ```sh
 python src/run.py build/bin/sieve build/d18 --weight 18 --jobs 1
@@ -240,3 +240,14 @@ python paper/printmath.py blocks --out build
 ```
 
 For exponents 1 through 256 the script finds 373,141 pairs of starts with a common first trit. In 3,223 pairs the maximal match from those starts overlaps. Each pair is checked against the cancellation formula of Section 4. The script also tests carry identities and 392 polynomial examples. These checks make no assertion about where the largest exceptions occur.
+
+## 9. Check finite examples for sumsets and cubes
+
+[Note VI](paper/rectangles.pdf) proves bounds for complete sumsets, cubes and multiplicities of sums of levels. The [source](paper/rectangles.md) includes the proof of the needed compact semigroup lemma. It uses the finite Ramsey theorem and the product compactness theorem. The qualitative bounds in Sections 16 and 28 do not depend on any search. Section 33 describes a terminating procedure without an estimate of its practical cost.
+
+```sh
+python src/rectangles.py
+python paper/printmath.py rectangles --out build
+```
+
+The Python program uses just the standard library. It checks 16,129 ordered subset pairs at depth three, several larger product rectangles, all subset products in four finite-window constructions, a full integer example with a nonzero third-order carry, a ten-trit example involving powers of two, and ordered factorizations in the group ring of permutations of four objects. It does not implement the limiting argument or compute the asymptotic constants.

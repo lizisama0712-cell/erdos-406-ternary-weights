@@ -126,10 +126,6 @@ def five(path, mode, primary=None):
     for (a, k, s), entries in records.items():
         u = max(entries[200]-1, entries[201]-1, 5)
         target = domain(a, u, 200)
-        if mode == "direct":
-            # 独立抽查。0 中心覆盖全部，-1 覆盖至 114，其余只取两个稳定代表。
-            if a != 0:
-                target = {200, 201} | (set(range(3, 115)) if a == -1 else set())
         require(entries.keys() == target, f"wrong domain {(a,k,s)}")
         cutoffs.append(u)
         count += len(entries)
@@ -179,9 +175,8 @@ def main():
         else:
             records = six(root / (name+".csv"), name == "radius")
             five(root / ("cross"+name+".csv"), name, records)
-            print("  All supplied five-trit depths agree with the six-trit records.")
+            print("  All five-trit depths agree with the six-trit records.")
             if name == "direct":
-                print("  Direct five-trit test covers a subset of the six-trit cases.")
                 stable(root / "stable20.csv")
     print("Audit passed. To check exhaustiveness, regenerate the tables from scratch.")
 

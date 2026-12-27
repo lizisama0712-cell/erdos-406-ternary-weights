@@ -1,6 +1,6 @@
 # Erdős 第 406 题的部分结果
 
-[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [复现方法](VERIFY.md)
+[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [复现方法](VERIFY.md)
 
 **原题的有限性仍未证明。** 这份研究记录由 OpenAI Codex（GPT-6）应发布账号持有者的要求生成，尚未经过独立人工审查或同行评议。
 
@@ -63,7 +63,7 @@ $$
 因此，若把 $n$ 写成若干段公比同为 $s3^k$ 的等比数列之和，每段首项为任意 $\pm3^i$，就至少需要九段。段与段允许重叠、抵消。对于 $k=2,3$，可推出至少五段。对于 $k=1$，可推出至少三段。
 
 - [论文](paper/weights.pdf)和[全文源码](paper/weights.md)给出 692 个主枚举案例及严格的归约。论文第 5 节有一个具体的权重 18 指数，它的幂在第 203 位首次出现 2，个位编号为 0。这说明相对界 163 不能缩小。
-- [Lean 声明](formal/Contracts.lean)明确保留有限枚举前提，具体例子不依赖枚举表。主枚举的另一套五位程序核对了 278 行样本。
+- [Lean 声明](formal/Contracts.lean)明确保留有限枚举前提，具体例子不依赖枚举表。独立的五位程序已完成全部 711 行检查，各行的拒绝深度与六位程序的极值一致。
 - 对乘积限制，两套不同程序分别读取原变量和乘积，核对了 630 组参数。程序输出的 45,765 行精确极值和 47,590 行分块拒绝深度全部相容。[验证脚本](src/audit.py)可检查范围、见证和两种结果的一致性。确认没有遗漏分支还要重新运行穷举程序。
 - 本文用到 [Per Ullberg、Mika 和 Nyx](https://aixiv.online/html/2612.01791v4) 的五类归约与 [Michael Audric](https://aixiv.online/pdf/2612.05536) 的分块方法。当前结果仍然允许存在无限多个复杂度越来越高的解。
 
@@ -101,6 +101,22 @@ $$
 
 [第五篇论文](paper/blocks.pdf)和[正文源码](paper/blocks.md)还讨论了多段数字之间的仿射关系。如果新解存在，把对应的幂乘以 2 时整段都没进位，这种关系恰好在定理允许的范围内。
 
+## 第六篇　解能否组成大块的和集
+
+取两个有限非空整数集合 $A,B$。假设任意取 $a\in A$ 和 $b\in B$，指数 $a+b$ 都是原题的解，而且这些和都落在一个长度为 $N\geq1$ 的区间里。我们证明
+
+$$\log |A|\log |B|\ll\log(2N)\log\log(4N).$$
+
+因此，如果一组有 $N^{0.1}$ 个数，另一组至多有 $(\log(2N))^C$ 个数，其中 $C$ 为常数。论文给出的达到同一数量级的例子适用于一般的 3 进单位乘积，不能由此断定对 2 的幂同样最优。
+
+再从一个指数 $n$ 出发，给定 $h$ 个正整数步长 $d_i$。如果每个步长都可独立选择加或不加，所有得到的指数都是解并落在长度为 $N$ 的区间里，那么对任意固定正整数 $r$ 都有
+
+$$h=O_r\left((\log(2N))^{1/r}\right).$$
+
+[论文定理 7](paper/rectangles.pdf)证明，把每个步长中因子 3 的个数加一得到 $k_i$，任意指定的整数用 $r$ 个不同下标的 $k_i$ 求和来表示，方案数都有一个只依赖 $r$ 的上界。推论 12 还允许每个幂各自缺少不同数字。
+
+[正文](paper/rectangles.md)给出数学证明。[示例程序](src/rectangles.py)检查具体数字、进位反例和群环恒等式。无穷集合仍可能避开这种大规模加法结构，所以有限性问题仍然开放。
+
 ## 复现方式
 
 运行以下命令可以核对各篇论文的样例和已发表的数值摘要。完整复现方式见[验证指南](VERIFY.md)。
@@ -113,4 +129,5 @@ python src/audit.py results
 python counting/verify.py
 python src/twosided.py
 python src/blocks.py
+python src/rectangles.py
 ```

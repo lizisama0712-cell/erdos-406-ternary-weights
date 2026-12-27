@@ -1,6 +1,6 @@
 # Partial results on Erdős problem 406
 
-[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [Reproduction](VERIFY.md)
+[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [Reproduction](VERIFY.md)
 
 **Status** — AI-generated, unrefereed research. The original finiteness question remains open.
 
@@ -76,7 +76,7 @@ In particular any signed sum of geometric segments with a common ratio $s3^k$ re
 
 - The [manuscript](paper/weights.pdf) and [source](paper/weights.md) describe the five centers, a sharp example, both product searches and the ranges tested.
 - [Lean statements](formal/Contracts.lean) have explicit finite premises for the exclusions. The example with its first 2 at position 203 is checked without those premises.
-- The six-trit weight-eighteen computation is complete. A five-trit check covers a stated sample of 278 rows. Two product programs agree across 630 configurations. The [table audit](src/audit.py) checks coverage, witnesses and agreement. To check exhaustiveness, rerun the [enumerators](src/replay.py).
+- The six-trit weight-eighteen computation is complete. A full five-trit check agrees on all 711 rejection depths. Two product programs agree across 630 configurations. The [table audit](src/audit.py) checks coverage, witnesses and agreement. To check exhaustiveness, rerun the [enumerators](src/replay.py).
 
 This extends the methods of [Per Ullberg, Mika and Nyx](https://aixiv.online/html/2612.01791v4) and [Michael Audric](https://aixiv.online/pdf/2612.05536). The bounds on exponents in Note II and the counting statements for the ternary words of powers in Note I have different hypotheses and proofs.
 
@@ -114,9 +114,25 @@ Fix $\eta>0$. For all sufficiently large $L$, a ternary block of length at least
 
 The [paper](paper/blocks.pdf) and [source](paper/blocks.md) also describe affine relations between long blocks. Doubling a power that omits 2 gives a carry-free relation permitted by this classification. Finiteness is still open.
 
+## VI. How large a sumset or Hilbert cube can consist of exceptions?
+
+Let $A,B$ be finite nonempty integer sets. Suppose the sums $a+b$ all lie in one interval of length $N\geq1$ and all the powers $2^{a+b}$ are clean. Then
+
+$$\log |A|\log |B|\ll\log(2N)\log\log(4N).$$
+
+The order in this inequality is attained for the corresponding theorem about products of unrestricted 3-adic units. The examples do not establish sharpness for powers of two.
+
+Consider all exponents $n+\sum_{i=1}^h\epsilon_i d_i$ with positive integer steps and $\epsilon_i=0$ or 1. If they are in an interval of length $N$ and each power is clean, then for every fixed positive integer $r$,
+
+$$h=O_r\left((\log(2N))^{1/r}\right).$$
+
+The key statement is [Theorem 7](paper/rectangles.pdf). The levels $k_i=1+v_3(d_i)$ have bounded multiplicity of sums of $r$ distinct labels. We prove this by a compactness argument and an ordered factorization in a group ring. Section 33 gives a termination argument for computing bounds. The same dimension estimate holds if each ordinary power may omit a different digit (Corollary 12).
+
+The [manuscript](paper/rectangles.md) distinguishes restrictions on ordinary powers from constructions for general products. The [finite checks](src/rectangles.py) test examples and algebraic identities. There is no search assumption in the proof. An infinite set could avoid all large cubes.
+
 ## Inspect or reproduce
 
-The [source of Note I](paper/shifts.md) is readable without a PDF viewer. These short checks for these notes need only Python 3.12 with its standard library.
+The [source of Note I](paper/shifts.md) is readable without a PDF viewer. The following short checks need only Python 3.12 with its standard library.
 
 ```sh
 python src/charges.py
@@ -126,6 +142,7 @@ python src/audit.py results
 python counting/verify.py
 python src/twosided.py
 python src/blocks.py
+python src/rectangles.py
 ```
 
 See [VERIFY.md](VERIFY.md) for the Lean proof build, its dependency pins and PDF generation.

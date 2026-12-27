@@ -30,6 +30,7 @@ ACCENT = "#A6432D"
 ACCENT_BG = "#F9EAE3"
 FONT = "STIXGeneral"
 BOLD = "STIXGeneralBol"
+ITALIC = "STIXGeneralItalic"
 FACE = "DejaVuSans"
 HEAVY = "DejaVuSans-Bold"
 MONO = "DejaVuSansMono"
@@ -37,7 +38,7 @@ SIZE = 12.95
 mpl.rcParams["mathtext.fontset"] = "stix"
 mpl.rcParams["mathtext.default"] = "it"
 PARSER = MathTextParser("path")
-TOKEN = re.compile(r"\$[^$]+\$|\*\*[^*]+\*\*|\x60[^\x60]+\x60|[^\s$*\x60]+|\s+|\*")
+TOKEN = re.compile(r"\$[^$]+\$|\*\*[^*]+\*\*|\*[^*$]+\*|\x60[^\x60]+\x60|[^\s$*\x60]+|\s+|\*")
 LABEL = re.compile(r"^\[([^\]]+)\]\((https?://\S+)\)$")
 
 
@@ -50,7 +51,7 @@ def register(path):
     return name
 
 
-for face in (FONT, BOLD, FACE, HEAVY, MONO):
+for face in (FONT, BOLD, ITALIC, FACE, HEAVY, MONO):
     register(FONT_DIR / (face + ".ttf"))
 
 
@@ -124,10 +125,21 @@ def words(text, size, face, shade):
             if token.startswith("**"):
                 token = token[2:-2]
                 font, col = BOLD, SEA
+            elif len(token) > 2 and token.startswith("*"):
+                token = token[1:-1]
+                font = ITALIC
             elif token.startswith(chr(96)):
                 token = token[1:-1]
                 font, fs = MONO, size*.80
-            word.append((measure(token, font, fs), token, font, fs, col))
+            # 保留斜体长标题内部的换行机会。
+            parts = re.findall(r"\S+|\s+", token) if font == ITALIC else [token]
+            for part in parts:
+                if part.isspace():
+                    if word:
+                        yield word
+                    word = []
+                else:
+                    word.append((measure(part, font, fs), part, font, fs, col))
     if word:
         yield word
 
@@ -367,6 +379,9 @@ def run(src, dest, running, accent):
 if __name__ == "__main__":
     opts = {
         "shifts": ("Variable shifts and sparse products", "COUNTING"),
+        "rectangles": ("Sumsets in exceptional exponents", "SUMSETS"),
+        "cyclic": ("Ones in a clean power of two", "CYCLIC CARRIES"),
+        "packing": ("Packing and variable ternary shifts", "PACKING"),
         "blocks": ("Long blocks in powers of two", "DIGIT BLOCKS"),
         "twosided": ("Two ends of a power of two", "TWO ENDS"),
         "intervals": ("Ternary omissions in intervals", "INTERVALS"),

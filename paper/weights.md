@@ -380,11 +380,11 @@ For each complete configuration the five-trit valuation cutoff is the maximum of
 
 | Constraint | Exact rows | Five-trit rows | Max. $I$ |
 | --- | --- | --- | --- |
-| $w(a)+w(t)\leq18$ | 692 | 278 (sample) | 162 |
+| $w(a)+w(t)\leq18$ | 692 | 711 | 162 |
 | $w(t)\leq8$ | 266 | 281 | 78 |
 | $w((3^k-s)t)\leq16$ | 45,765 | 47,590 | 147 |
 
-The product rows cover $k\geq4$ through each short-step cutoff. The five-trit direct check includes all five pairs of representatives, $a=0$ at $2\leq r\leq157$ and $a=-1$ at $3\leq r\leq114$. The upper bound in Theorem 1 uses the complete six-trit table.
+The product rows cover $k\geq4$ through each short-step cutoff. The direct check now covers the full range at each of its five pairs of representatives, with valuation cutoffs between 127 and 158. All 711 rejection depths agree with (12). Theorem 1 uses the complete six-trit table.
 
 <!-- page -->
 
