@@ -1,6 +1,6 @@
 # Third-party notices
 
-Some proofs in this project adapt the packing and scale arguments of Jorge Camarero Vera's [Result V](https://github.com/Shagai/erdos406-results/tree/a808d8cf193e5c6716de34ad1e983f87ee176b6ff5ea7a113d127e16f5d8b82b/results/005-sparse-powers/lean), in particular the Growth, Scales, Weighted and Adaptive modules. The original library is also imported as a dependency. The copyright and permission notice below applies to the upstream code and the portions adapted from it.
+Some proofs in this project adapt the packing and scale arguments of Jorge Camarero Vera's [Result V](https://github.com/Shagai/erdos406-results/tree/a808d8cf193e5c6716de34ad1e983f87ee176b6ff5ea7a113d127e16f5d8b82b/results/005-sparse-powers/lean), in particular the Growth, Scales, Weighted, Adaptive and Signed modules. The original library is also imported as a dependency. The copyright and permission notice below applies to the upstream code and the portions adapted from it.
 
 MIT License
 

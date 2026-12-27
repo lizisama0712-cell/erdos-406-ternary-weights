@@ -12,7 +12,7 @@ sha256sum -c SHA256SUMS
 
 The digests detect differences from the published snapshot. To identify the snapshot, also record `git rev-parse HEAD`.
 
-## 2. Inspect the proof of the shift theorem
+## 2. Inspect the counting proofs
 
 Start with [variable/Contracts.lean](variable/Contracts.lean). It uses the literal list `Nat.digits 3 (2^n)`, least significant digit first. Prepending `p` zeroes implements multiplication by $3^p$. Both lists are read with a default of zero. The range of the longer list therefore includes every possible mismatch. The minimum is attained and strictly positive.
 
@@ -21,6 +21,9 @@ Start with [variable/Contracts.lean](variable/Contracts.lean). It uses the liter
 | `best_shift_series` | A positive, attained minimum over all positive shifts has summable inverse 21st powers |
 | `arbitrary_shifts` | The same summability holds for every choice of a positive shift for each exponent |
 | `all_shifts` | An independent explicit upper bound for the size of the union over all positive shifts, including $K=0$ |
+| `independent_progressions` | A completely explicit count of powers of two given by signed sums with possibly different steps |
+| `multilinear_count` | An explicit count for arbitrary multilinear multipliers with at most $d$ variables |
+| `multilinear_inverse_moment` | The uniform inverse moment of order $10+11d$ for any positive witnessing budgets |
 
 Use Python 3, Git with SHA-256 object support and [Lean through elan](https://leanprover-community.github.io/get_started.html). A short checkout path helps on Windows. Run these commands in order.
 
@@ -50,9 +53,14 @@ The recorded local build used a fresh upstream checkout and Lake's `--packages` 
 'all_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'best_shift_series' depends on axioms: [propext, Classical.choice, Quot.sound]
 'arbitrary_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'independent_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'multilinear_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'multilinear_inverse_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse406.product_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse406.product_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-These are the standard axioms for propositional extensionality, classical choice and quotient soundness. No search table, Python check or unproved premise about the digits of powers of two is used by these three theorems. A kernel check concerns the stated propositions. It does not establish novelty or verify every passage of the prose.
+These are the standard axioms for propositional extensionality, classical choice and quotient soundness. No search table, Python check or unproved premise about the digits of powers of two is used by any of these theorems. A kernel check concerns the stated propositions. It does not establish novelty or verify every passage of the prose.
 
 ### Guide to the source
 
@@ -60,8 +68,12 @@ These are the standard axioms for propositional extensionality, classical choice
 2. [Cropped](variable/Cropped.lean) and [LocalOrbit](variable/LocalOrbit.lean) retain only packing centers that stay inside a moving low-digit boundary.
 3. [Margins](variable/Margins.lean), [Boundary](variable/Boundary.lean) and [WeightedLocal](variable/WeightedLocal.lean) handle contraction, terminal events and induction at exponent $999/100$.
 4. [LocalCount](variable/LocalCount.lean), [StrongCount](variable/StrongCount.lean) and [Converges](variable/Converges.lean) yield the count of order $K^{20.99}\log(2K)$ and Theorem 1.
+5. [Cube](variable/Cube.lean) and [SignedSum](variable/SignedSum.lean) encode a multilinear polynomial recursively by $F_0+X_i F_1$, and allow signed power sums with repetitions. For $W=0$ all coefficients have magnitude at most one.
+6. [CroppedSigned](variable/CroppedSigned.lean) and [SignedWindow](variable/SignedWindow.lean) prove the local estimate for varying signed coefficients. [Diameter](variable/Diameter.lean) bounds gaps and [Descent](variable/Descent.lean) proves the recursive count.
+7. [Strip](variable/Strip.lean) removes powers of three in the common multiplier. [Progressions](variable/Progressions.lean) telescopes each signed progression using its own binomial. [GrowthBound](variable/GrowthBound.lean) gives (12) and the explicit integer bound in Corollary 5.
+8. [CubeMoment](variable/CubeMoment.lean) proves a uniform summability statement for every choice of positive witnessing budgets. [ProductCount](variable/ProductCount.lean) embeds products of sparse factors into the multilinear class.
 
-The more general product argument in Theorem 2, including the slightly smaller exponent $20.98$ on specialization, and Corollary 5 are written proofs. The Lean proof of Theorem 1 takes the separate route in Section 8 of the [paper](paper/shifts.pdf).
+The direct Lean proof of Theorem 1 takes the separate route in Section 8. The count of order $K^{20.98}\log(2K)$ follows in the paper by applying the formal multilinear bound with $d=1$ and budget $2K$. This uses the elementary inequality $w((3^p-1)2^n)\le2\Delta_p(n)$. The passage from the signed-sum statement of Corollary 5 to partitions of the support of a clean word, and the inclusion-exclusion observation for overlapping covers, are given in the text.
 
 ## 3. Run the short arithmetic and example checks
 

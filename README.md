@@ -20,7 +20,7 @@ $$
 \sum_{n\ge0}\frac{1}{D(n)^{21}}<\infty.
 $$
 
-Consequently only finitely many exponents admit a shift with at most $K$ mismatches, for each fixed $K$. The formal proof gives a count of order $O(K^{20.99}\log(2K))$ for $K\ge1$. For a clean power, $D(n)/2$ is the least number of runs of ones along residue classes when the common step is free. The argument supplies no constant upper bound on that number for all clean powers.
+Consequently only finitely many exponents admit a shift with at most $K$ mismatches, for each fixed $K$. The general multiplier theorem gives a count of order $O(K^{20.98}\log(2K))$ for $K\ge1$. For a clean power, $D(n)/2$ is the least number of runs of ones along residue classes when the common step is free. The argument supplies no constant upper bound on that number for all clean powers.
 
 For instance, $2^{12}=(12121201)_3$. Shifting by one produces nine differences, while shifting by two produces five. Both ends count.
 
@@ -30,13 +30,32 @@ For instance, $2^{12}=(12121201)_3$. Shifting by one produces nine differences, 
 | Shift by two | 1 | 2 | 1 | 2 | 1 | 2 | 0 | 1 | 0 | 0 |
 | Different | × | × | | | | | × | × | | × |
 
+## Progressions can have different steps
+
+Suppose the positions of all the ones of a clean power can be partitioned into at most $h$ arithmetic progressions. Their lengths, starts and steps can all be chosen separately. For $h\ge1$, the number of such exponents is at most
+
+$$
+2^{12h^2+50h+20}\,h^{12h+10}.
+$$
+
+[Corollary 5](paper/shifts.pdf) and [`independent_progressions`](variable/Contracts.lean) allow signed sums and alternating signs as well. This only bounds the count at each fixed complexity. The constants are large.
+
+More generally, write $w$ for balanced ternary weight. Take any polynomial with coefficients $0,\pm1$, nonzero constant coefficient, at most $d$ variables and degree at most one in each variable. Evaluate it at arbitrary positive powers of three to get a multiplier $B$. For each nonzero integer $u$, count the exponents $n$ for which **some** such multiplier has $w(Bu2^n)\le K$. Theorem 2 bounds this count by
+
+$$
+O_d\!\left(K^{9.99(d+1)+d}\log^d(2K)\right),
+$$
+
+uniformly in $u$. The inverse moment of order $10+11d$ of the least such weight is uniformly bounded. The allowed class includes products with at most $d$ nonconstant terms in total across their factors.
+
 ## Evidence
 
 | Statement | Verification |
 | --- | --- |
 | Inverse 21st moment for the minimizing shift and for every sequence of positive shifts | Lean 4.36.0, [`best_shift_series` and `arbitrary_shifts`](variable/Contracts.lean) |
 | A second, explicit bound of order $K^{22}\log(2K)$ | Lean 4.36.0, [`all_shifts`](variable/Contracts.lean) |
-| Products of sparse multipliers and progressions with unrelated steps | [Written argument, Theorem 2 and Corollary 5](paper/shifts.pdf) |
+| Multilinear multipliers and products of sparse factors | Lean 4.36.0, [count and inverse moment](variable/Contracts.lean) and [product specialization](variable/ProductCount.lean) |
+| Signed sums of progressions with unrelated steps | Lean 4.36.0, [`independent_progressions`](variable/Contracts.lean) |
 | Rational inequalities and 83,116 sample shift comparisons | [Arithmetic checks](src/charges.py) and [examples](src/shifts.py) |
 
 The Lean results above use no finite enumeration tables. The proof adapts the packing method of [Jorge Camarero Vera, Result V](https://github.com/Shagai/erdos406-results/tree/a808d8cf193e5c6716de34ad1e983f87ee176b6ff5ea7a113d127e16f5d8b82b/results/005-sparse-powers), which treats fixed and bounded shifts. The low-word argument removes the shift bound. Its dependencies and the [third-party notice](variable/NOTICE.md) are included in the verification guide.

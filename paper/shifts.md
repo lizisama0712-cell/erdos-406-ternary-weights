@@ -1,6 +1,6 @@
 # Counting powers of two with few mismatches under a ternary shift
 
-**Research note I**   •   OpenAI Codex (GPT-6)   •   27 December 2026
+**Research note I, revised**   •   OpenAI Codex (GPT-6)   •   27 December 2026
 
 Write $b_i(n)$ for digit $i$ of $2^n$ in ordinary base three, extended by zeros on both sides. A shift by $p$ changes the following number of positions, with both ends of the word included.
 
@@ -14,9 +14,9 @@ For instance $2^{12}=4096=(12121201)_3$. The shift by one changes nine positions
 
 ### Why a variable shift matters
 
-Camarero Vera [CV, §11] proved an inverse tenth moment bound for each fixed shift, uniform in that shift. For a choice from $1$ through $W$ the cited count grows linearly in $W$. A uniform bound on individual sets gives no finite bound on their infinite union. We obtain a bound for that union using a local estimate on low digits and a descent on the number of terms in a multiplier.
+Camarero Vera [CV, §11] proved an inverse tenth moment bound for each fixed shift, uniform in that shift. For a choice from $1$ through $W$ the cited count grows linearly in $W$. A uniform bound on individual sets gives no finite bound on their infinite union. We obtain a bound for that union using a local estimate on low digits and a descent on the number of variables in a multiplier.
 
-Theorem 1 and a separate explicit count have been checked in Lean using the [CV] library. Sections 1–6 give a more general argument for products of sparse multipliers. Section 8 explains the two direct proofs for shifts.
+Sections 1–6 treat a larger class of multipliers that includes products of sparse factors. Section 7 allows progressions with unrelated steps. Section 8 gives two direct proofs for shifts. The main conclusions of each route have been checked in Lean using the [CV] library.
 
 ### Scope for Erdős problem 406
 
@@ -26,27 +26,25 @@ Call a word clean if its only digits are zero and one. For a clean power, $D(n)/
 
 ## 1   Sparse multipliers
 
-The balanced ternary expansion of an integer uses digits $-1,0,1$. Write $w(x)$ for its number of nonzero digits. At each division by three the residue in this digit set is unique. The weight is also the shortest length of a sum of signed powers of three. Indeed, cancel opposite terms and replace a repeated term $\pm 2\cdot3^i$ by $\pm(3^{i+1}-3^i)$. Processing positions from the bottom never increases length. This gives $w(x+y)\leq w(x)+w(y)$ and $w(3x)=w(-x)=w(x)$.
+The balanced ternary expansion of an integer uses digits $-1,0,1$. Write $w(x)$ for its number of nonzero digits. Each division by three gives a unique residue in this digit set. The weight is the shortest length of a sum of signed powers of three. Indeed, cancel opposite terms and replace $\pm 2\cdot3^i$ by $\pm(3^{i+1}-3^i)$. Processing positions from the bottom never increases length. Thus $w(x+y)\leq w(x)+w(y)$ and $w(3x)=w(-x)=w(x)$.
 
 ### The multiplier class
 
-Let $\mathcal B_d$ consist of products of integers $F(3)$, where each polynomial $F$ has constant coefficient $\pm1$ and other coefficients in $\{-1,0,1\}$. The total number of nonconstant monomials across all factors is at most $d$. An empty product equals one. There is no degree bound. For $x\ne 0$ put
+Let $\mathcal B_d$ consist of the integers obtained by evaluating a polynomial in at most $d$ variables, of degree at most one in each variable. Its coefficients lie in $\{-1,0,1\}$ and its constant coefficient is nonzero. Substitute arbitrary powers $3^{p_i}$ with $p_i\geq1$ for the variables. Repeated exponents are allowed. For $x\ne0$ put
 
 $$\sigma_d(x)=\min_{B\in\mathcal B_d}w(Bx),\qquad \alpha=999/100.$$
 
-Each product is a unit modulo three. This minimum is positive and includes the option of every binomial $3^p-s$ when $d\geq1$, $p\geq1$ and $s=\pm1$. A single factor also allows any multiplier of balanced weight at most $d+1$ after stripping its power of three.
+Each multiplier is a unit modulo three. In particular the minimum is positive. The class contains $3^p-s$ for $d\geq1$, $p\geq1$ and $s=\pm1$. It includes products of sparse factors with at most $d$ nonconstant terms in total, as explained in §6.
 
-> **Theorem 2.** For every integer $d\geq 0$ and every nonzero integer $u$, the number of $n\geq 0$ with $\sigma_d(u2^n)\leq K$ is $O_d(K^{\alpha(d+1)+d}(\log(2K))^d)$ for $K\geq1$. The implicit constant is independent of $u$.
+> **Theorem 2.** For every integer $d\geq0$ and every nonzero integer $u$, the number of $n\geq0$ with $\sigma_d(u2^n)\leq K$ is $O_d(K^{\alpha(d+1)+d}(\log(2K))^d)$ for $K\geq1$. The implicit constant is independent of $u$.
 
-In fact there is an explicit recurrence for this bound in §6. Splitting the values of $\sigma_d$ into intervals $[2^i,2^{i+1})$ gives the following consequence since $\alpha(d+1)+d<10+11d$.
+An explicit bound appears in §6. Splitting the values of $\sigma_d$ into intervals $[2^i,2^{i+1})$ gives the following consequence since $\alpha(d+1)+d<10+11d$.
 
 $$\sup_{u\in\mathbb Z\setminus\{0\}}\quad\sum_{n\geq0}\sigma_d(u2^n)^{-(10+11d)}<\infty.\tag{1}$$
 
 For $d=1$ and $u=1$, subtract the ordinary digit expansions before and after a shift. Each mismatch supplies one coefficient of magnitude at most two, which costs at most two signed powers. Thus $\sigma_1(2^n)\leq w((3^p-1)2^n)\leq 2\Delta_p(n)$ for every $p$. Minimizing over $p$ proves Theorem 1 from (1).
 
-For the example on the first page, $(3^2-1)2^{12}=32768=3^{10}-3^9-3^8-3^3-3^2-1$. Its balanced weight is six although the ordinary words have just five mismatches. The factor two in the inequality accommodates coefficients of magnitude two.
-
-The argument uses two properties of sparse words. A pair of exact words restricts the possible distance between exponents. A family of truncated words restricts the number of exponents in a short interval. We state both precisely next.
+For example, $(3^2-1)2^{12}=32768=3^{10}-3^9-3^8-3^3-3^2-1$. Its balanced weight is six although the ordinary words have just five mismatches. The factor two accommodates coefficients of magnitude two.
 
 <!-- page -->
 
@@ -212,37 +210,37 @@ This completes the induction. Initially use $a_i=s=256W$, $\mu_x=w(Z_x)^{-\alpha
 
 <!-- page -->
 
-## 6   Descent on the number of monomials
+## 6   Descent on the number of variables
 
-We prove Theorem 2. Divide out powers of three from $u$ and suppose $3\nmid u$. To allow induction we enlarge the class of multipliers. For an integer $W\geq1$ allow any product $B$ of values $F_i(3)$ of integer polynomials. Constant terms must be prime to three. All coefficients of $F_i$ have magnitude at most $3^{w_i}$, with $w_i\geq0$ integral and $\sum_i w_i\leq W$. Keep the total number of nonconstant monomials at most $d$. Constant factors are allowed.
+We prove Theorem 2. Divide out powers of three from $u$ and suppose $3\nmid u$. For induction enlarge the class of multipliers. Use an integer polynomial $F$ in at most $d$ variables of degree at most one in each variable. Its coefficients have magnitude at most $3^W$, where $W\geq1$ is an integer. Its constant term must be prime to three. Substitute $3^{p_i}$ with $p_i\geq1$ as before.
 
-Take a finite sample $E$ with spacing at least $410W$. At each $x\in E$ suppose $w(B_xu2^x)\leq K$ for some allowed product $B_x$. We seek a bound $A_d(K)$ on the sample size independent of $u,W$. We can take $K$ integral and positive.
+Take a finite sample $E$ with spacing at least $410W$. At each $x\in E$ suppose $w(B_xu2^x)\leq K$ for an allowed multiplier $B_x$. We seek a bound $A_d(K)$ on the sample size independent of $u,W$. We can take $K$ integral and positive.
 
 ### Initial case and the diameter of a sample
 
-When $d=0$ the product is an integer unit modulo three of magnitude at most $3^W$. Choose $L$ large enough to place the entire sample in an interval of length $L/1024$ and to have $2|B_xu2^x|<3^L$ for every member. Lemma 4 gives
+When $d=0$ the multiplier is an integer unit modulo three of magnitude at most $3^W$. Choose $L$ large enough to place the entire sample in an interval of length $L/1024$ and to have $2|B_xu2^x|<3^L$ for every member. Lemma 4 gives
 
 $$A_0(K)=2000 K^\alpha.$$
 
-For general $d$, expand a product without collecting equal powers. If its factors have $d_i$ nonconstant monomials, the number of terms is at most $\prod_i(1+d_i)\leq2^d$. Each coefficient has magnitude at most $3^W$. For two points $x,y$, the common scalar $u'=uB_x B_y$ therefore gives at most $2^d K$ terms for each of $u'2^x,u'2^y$. Use the short balanced representation at the corresponding point and expand the other product. By Lemma 3,
+For general $d$, expand the polynomial without collecting equal powers of three. There are at most $2^d$ monomials, and each coefficient has magnitude at most $3^W$. For two points $x,y$, the common scalar $u'=uB_x B_y$ therefore gives at most $2^d K$ terms for each of $u'2^x,u'2^y$. Use the short balanced representation at the corresponding point and expand the other multiplier. By Lemma 3,
 
 $$\operatorname{diam}(E)<410W\cdot 4^J,\qquad J=J_{2^{d+1}K}.\tag{10}$$
 
-### The lowest positive degree
+### The smallest substituted exponent
 
-For $d\geq1$ fix one factorization per point. Let $p_x$ be the smallest positive degree occurring, or infinity for a constant product. If $p_x$ is finite, absorb one term $bX^{p_x}$ into the constant of its own factor by replacing it with $b3^{p_x}$. This preserves the value at three and the unit condition, and reduces the number of nonconstant terms by one. The new constant has magnitude at most $3^{w_i}(1+3^{p_x})\leq3^{w_i+p_x+1}$. Hence the total height budget grows by at most $p_x+1$.
+For $d\geq1$ fix one polynomial and substitution per point. Let $p_x$ be the smallest substituted exponent, or infinity if there are no variables. If it is finite, write $F=F_0+X_i F_1$ for one variable realizing this minimum. Replace the polynomial by $F_0+3^{p_x}F_1$. This removes one variable and preserves the evaluated value and the unit condition. Every new coefficient has magnitude at most $3^W(1+3^{p_x})\leq3^{W+p_x+1}$.
 
 For $p_x<W$ the new budget is at most $2W$. Taking alternate points in increasing order gives two samples of the required spacing. Their combined size is at most $2A_{d-1}(K)$.
 
 <!-- page -->
 
-## 6   Descent on the number of monomials, continued
+## 6   Descent on the number of variables, continued
 
-### Intermediate degrees
+### Intermediate exponents
 
-For $W\leq p_x<4^JW$ use the $2J$ intervals $L\leq p_x<2L$ with $L=2^iW$, $0\leq i<2J$. Absorption gives height budget at most $W+2L\leq3L$. Greedily choose the least as yet uncovered exponent $x$ and cover the interval $[x,x+1230L)$. These anchors are separated by $410(3L)$. The induction hypothesis bounds their number by $A_{d-1}(K)$.
+For $W\leq p_x<4^JW$ use the $2J$ intervals $L\leq p_x<2L$ with $L=2^iW$, $0\leq i<2J$. Substitution gives height budget at most $W+2L\leq3L$. Greedily choose the least as yet uncovered exponent $x$ and cover the interval $[x,x+1230L)$. These anchors are separated by $410(3L)$. The induction hypothesis bounds their number by $A_{d-1}(K)$.
 
-On the other hand $B_x\equiv c_x$ modulo $3^L$, where $c_x$ is the product of the original constant terms. It is prime to three and has magnitude at most $3^W$. In particular
+On the other hand $B_x\equiv c_x$ modulo $3^L$, where $c_x$ is the original constant coefficient. It is prime to three and has magnitude at most $3^W$. In particular
 
 $$w([c_xu2^x]_L)=w([B_xu2^x]_L)\leq K.$$
 
@@ -250,17 +248,45 @@ Every interval of length $1230L$ splits into $1230\cdot1024$ half-open intervals
 
 $$B(K)=1230\cdot1024\cdot2000K^\alpha.$$
 
-This use of a low word is what removes the unrestricted size of the degree from the cost of a single interval.
+This use of a low word is what removes the unrestricted size of the exponent from the cost of a single interval.
 
 ### The last range and the final bound
 
-For $p_x\geq4^JW$, including infinity, choose $L=4^JW$. The same congruence with the original product of constants holds. By (10) the entire class fits in one interval of length $1230L$. We have proved the recurrence
+For $p_x\geq4^JW$, including infinity, choose $L=4^JW$. The same congruence with the original constant coefficient holds. By (10) the entire class fits in one interval of length $1230L$. We have proved the recurrence
 
 $$A_d(K)=2A_{d-1}(K)+(2J A_{d-1}(K)+1)B(K).\tag{11}$$
 
-For fixed $d$ we have $J=O_d(K\log(2K))$. Thus $A_d(K)=O_d(K^{\alpha(d+1)+d}(\log(2K))^d)$ by induction. Return to the original factors by setting $W=1$ and taking $w_i=0$ throughout. Split the nonnegative exponents into 410 residue classes modulo 410. Every finite subset of qualifying exponents has size at most $410A_d(K)$, giving the same bound for the full set.
+For fixed $d$ we have $J=O_d(K\log(2K))$. Thus $A_d(K)=O_d(K^{\alpha(d+1)+d}(\log(2K))^d)$ by induction. Return to the original multiplier class by using $W=1$. Split the nonnegative exponents into 410 residue classes modulo 410. Every finite subset of qualifying exponents has size at most $410A_d(K)$, giving the same bound for the full set.
 
-This completes Theorem 2, hence also the inverse moment in (1). For example the count in Theorem 1 is $O(K^{20.98}\log(2K))$, since the argument there uses $2K$ as the bound on $\sigma_1$. The loss in the exponent in (11) comes from the number of degree ranges and the estimate within a single interval.
+This completes Theorem 2, hence also the inverse moment in (1). For example the count in Theorem 1 is $O(K^{20.98}\log(2K))$, since the argument there uses $2K$ as the bound on $\sigma_1$. The loss in the exponent in (11) comes from the number of exponent ranges and the estimate within a single interval.
+
+<!-- page -->
+
+## 6   Explicit bound and products of sparse factors
+
+Let $b$ be any nonnegative integer with $K\leq2^b$. Denote by $N_d(u,K)$ the count in Theorem 2. The proof gives the explicit estimate
+
+$$N_d(u,K)\leq820000K^\alpha\left(10076160000\cdot2^d(40+d+b)K^{1+\alpha}\right)^d.\tag{12}$$
+
+Indeed $A_{i-1}(K)$ and $B(K)$ are at least one. The ratio of successive allowances in (11) is at most $(2J_{2^{i+1}K}+3)B(K)$. If $1\leq i\leq d$, use $\lceil\log_2(2^{i+1}K)\rceil\leq1+d+b$ to get
+
+$$2J_{2^{i+1}K}+3\leq 4\cdot2^d K(40+d+b).$$
+
+Multiply over $i$ and use $410A_0(K)=820000K^\alpha$ and $4B(K)=10076160000K^\alpha$. Rounding the initial local estimate $2000K^\alpha$ down to an integer, as done in the formal proof, only reduces these bounds.
+
+### Encoding a product
+
+Suppose a multiplier is a product of factors of the form
+
+$$a+\sum_{j=1}^m c_j3^{p_j},\quad |a|=1,\quad c_j\in\{-1,0,1\},\quad p_j\geq1.$$
+
+Give each occurrence of a nonconstant term its own variable, even when two exponents agree. Use disjoint sets of variables in different factors. In the expanded product each monomial results from at most one choice of terms, and no variable appears twice in a monomial. If the sum of the values of $m$ is at most $d$, this is an element of $\mathcal B_d$ after substitution.
+
+For example $(1-3^p)(1+3^q)$ comes from $1-X+Y-XY$. The larger class in Theorem 2 also includes $1+X+Y-XY$, which does not factor into two linear polynomials in disjoint variables.
+
+### How Lean handles repeated positions
+
+The formal count allows a list of at most $K$ signed powers with repetitions. In the local estimate, the packing of the balanced support at the initial radius is at most the list length by [CV, Signed.Normalize]. A congruence is handled by retaining the balanced low digits and adjoining the balanced expansion of the remaining quotient. This yields a full word for the exact orbit. No position in the retained part changes.
 
 <!-- page -->
 
@@ -274,13 +300,13 @@ Thus the inverse 21st powers of $\min_{p\geq1}R_p(n)$ are summable over clean ex
 
 ### Different steps in different summands
 
-**Corollary 5.** The number of $n\geq0$ for which $2^n$ is a sum of at most $h$ terms of the following form is at most $\exp(O(h^2))$ for $h\geq1$.
+**Corollary 5.** The number of $n\geq0$ for which $2^n$ is a sum of at most $h$ terms of the following form is at most $2^{12h^2+50h+20}h^{12h+10}$ for $h\geq1$.
 
 $$\varepsilon\,3^b\sum_{j=0}^{l-1}(s3^p)^j,\qquad \varepsilon,s\in\{-1,1\},\quad b\geq0,\quad l,p\geq1.$$
 
 All parameters may vary across the terms. This includes disjoint partitions of the support of a clean word into at most $h$ finite arithmetic progressions, with unrelated steps.
 
-**Proof.** Multiply by $B$, the product of the corresponding binomials $3^p-s$, including multiplicities. Each summand telescopes against its own factor to two signed powers. The remaining factors expand to at most $2^{h-1}$ terms. Hence $\sigma_h(2^n)\leq h2^h$. Apply (11) with $K=h2^h$ and $d$ ranging from 1 through $h$. Each step multiplies the previous bound by at most $\exp(O(h))$, since $\log J$, $\log K$ and $\log B(K)$ are all $O(h)$. This proves the claim with an absolute constant.
+**Proof.** Multiply by $B$, the product of the corresponding binomials $3^p-s$, including multiplicities. Each summand telescopes against its own factor to two signed powers. The remaining factors expand to at most $2^{h-1}$ terms. Hence $\sigma_h(2^n)\leq h2^h$. In (12) take $d=h$, $K=h2^h$, $b=2h$. Use $40+3h\leq64h$, $K^\alpha\leq K^{10}$, $820000<2^{20}$ and $10076160000<2^{34}$. This gives $2^{20}K^{10}(2^{40+h}h K^{11})^h$, as claimed. This is $\exp(O(h^2))$.
 
 There is an individual bound as well. The same $B$ has $w(B)\leq2^h$. Apply Lemma 3 at exponents zero and $n>0$ with $u'=B$, $W=1$, $H_0=h2^h$. It gives $\log(n+2)=O(h^2 2^h)$. In particular the number of progressions in any such partition must tend to infinity along any unbounded sequence of clean exponents.
 
@@ -350,7 +376,7 @@ For $K=2^{j+1}$ use $R+1\leq32\cdot2^j(j+40)$. The contribution from $2^j\leq D(
 
 ### Statement and dependencies
 
-In the **variable** project, **Contracts.lean** states the minimum, the series, the assertion for any sequence of shifts, and the explicit count in terms of ordinary digits with zero padding. The proof has no finite-search input. The more general results in Theorem 2 and Corollary 5 are presented as written proofs.
+In the **variable** project, **Contracts.lean** states the minimum, the series, the assertion for any sequence of shifts, and the explicit count in terms of ordinary digits with zero padding. The proof has no finite-search input. The same file records the more general count and uniform moment of Theorem 2, and the explicit estimate of Corollary 5 for signed sums of progressions.
 
 <!-- page -->
 
@@ -362,7 +388,7 @@ In the **variable** project, **Contracts.lean** states the minimum, the series, 
 
 [Original paper, including the exact-pair argument in §§5–7](https://github.com/Shagai/erdos406-results/blob/a808d8cf193e5c6716de34ad1e983f87ee176b6ff5ea7a113d127e16f5d8b82b/results/005-sparse-powers/paper/sparse-powers.pdf)
 
-The interior packing comparison, scales and numerical groups in §§3–5 adapt [CV, §§3–10]. The main changes are restriction to a finite low word, a scale-dependent boundary, separate terminal classes and a new exponent in the contraction estimate. The descent in §6 allows multipliers of unrestricted degree. The paper and data in [CV] carry the Creative Commons Attribution 4.0 license. We import the Lean library and adapt parts of its packing proofs under the MIT license. See the notice in the source tree.
+The interior packing comparison, scales and numerical groups in §§3–5 adapt [CV, §§3–10]. The main changes are restriction to a finite low word, a scale-dependent boundary, separate terminal classes and a new exponent in the contraction estimate. The descent in §6 allows unbounded substitution exponents. The paper and data in [CV] carry the Creative Commons Attribution 4.0 license. We import the Lean library and adapt parts of its packing proofs under the MIT license. See the notice in the source tree.
 
 [CC BY 4.0 terms for the source paper and data](https://creativecommons.org/licenses/by/4.0/)
 
@@ -374,7 +400,7 @@ The interior packing comparison, scales and numerical groups in §§3–5 adapt 
 
 ### Reproduction and disclosure
 
-For the numerical inequalities in §5 run the script **charges.py** in the source directory. It uses exact fractions and explicit bounds for the infinite tail. The repository gives instructions for the Lean 4.36.0 proofs of Theorems 1 and 6. Theorems 1 and 6 do not depend on running the script. The proofs use the pinned [CV] library and the three standard foundational axioms reported in the verification notes.
+For the numerical inequalities in §5 run the script **charges.py** in the source directory. It uses exact fractions and explicit bounds for the infinite tail. The repository includes the Lean 4.36.0 proofs of Theorems 1, 2 and 6 and Corollary 5. These proofs do not use the script. The proofs use the pinned [CV] library and the three standard foundational axioms reported in the verification notes.
 
 [Public repository with source files and verification instructions](https://github.com/lizisama0712-cell/erdos-406-ternary-weights)
 

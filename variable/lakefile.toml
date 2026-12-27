@@ -1,5 +1,5 @@
 name = "variable_shifts"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["VariableShift"]
 
 [[require]]
@@ -11,5 +11,7 @@ name = "VariableShift"
 roots = [
   "VariableShift", "LowWord", "WindowCount", "DyadicShift", "Unbounded",
   "Cropped", "LocalOrbit", "Margins", "Boundary", "WeightedLocal",
-  "LocalCount", "StrongCount", "Converges"
+  "LocalCount", "StrongCount", "Converges",
+  "Cube", "SignedSum", "CroppedSigned", "SignedWindow", "Diameter", "Descent",
+  "Strip", "Progressions", "GrowthBound", "CubeMoment", "ProductCount"
 ]
