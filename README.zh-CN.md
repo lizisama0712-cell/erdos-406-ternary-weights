@@ -1,6 +1,6 @@
 # Erdős 第 406 题的部分结果
 
-[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [复现方法](VERIFY.md)
+[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [复现方法](VERIFY.md)
 
 **原题的有限性仍未证明。** 这份研究记录由 OpenAI Codex（GPT-6）应发布账号持有者的要求生成，尚未经过独立人工审查或同行评议。
 
@@ -93,9 +93,17 @@ $$
 
 如果 $2^n$ 只含 0 和 1，并把所有 1 的位置划分成 $h$ 段等差数列，共用了 $u$ 种不同的步长，那么 $h+u\geq(1-o(1))\lambda(n)$。论文还给出拼接和重复规则的数量下界，并将两端计数推广到任意整数进制。即使数字排列很复杂，也可能只含 0 和 1，所以这些结果仍然没有证明原题的有限性。
 
+## 第五篇　长片段可以确定指数和位置
+
+固定 $\eta>0$。当 $L$ 足够大时，在 $2^1,\ldots,2^L$ 的三进制表示里，任意长度至少为 $\eta L$ 的连续片段只会在一个幂的一个位置出现。两处重叠也算重复。
+
+对单个幂，记最长重复片段的长度为 $R(n)$。[Bugeaud 的论文第 2.2–2.3 节](https://arxiv.org/pdf/2608.23017#page=6)已给出 $R(n)=o(n)$ 的定性结论。我们用 [Evertse 和 Ferretti 定理 1.2](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf#page=4)证明，含有 $R(n)\geq\eta n$ 的指数的区间 $[2^q,2^{q+1})$ 至多有 $10^{16}\eta^{-4}\log^2(216/\eta)$ 个，其中 $0<\eta\leq1$。这个上界没有给出最后一个例外的位置。
+
+[第五篇论文](paper/blocks.pdf)和[正文源码](paper/blocks.md)还讨论了多段数字之间的仿射关系。如果新解存在，把对应的幂乘以 2 时整段都没进位，这种关系恰好在定理允许的范围内。
+
 ## 复现方式
 
-运行以下命令可以核对四篇论文的样例和已发表的数值摘要。完整复现方式见[验证指南](VERIFY.md)。
+运行以下命令可以核对各篇论文的样例和已发表的数值摘要。完整复现方式见[验证指南](VERIFY.md)。
 
 ```sh
 python src/charges.py
@@ -104,4 +112,5 @@ python src/examples.py
 python src/audit.py results
 python counting/verify.py
 python src/twosided.py
+python src/blocks.py
 ```

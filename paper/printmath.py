@@ -367,6 +367,7 @@ def run(src, dest, running, accent):
 if __name__ == "__main__":
     opts = {
         "shifts": ("Variable shifts and sparse products", "COUNTING"),
+        "blocks": ("Long blocks in powers of two", "DIGIT BLOCKS"),
         "twosided": ("Two ends of a power of two", "TWO ENDS"),
         "intervals": ("Ternary omissions in intervals", "INTERVALS"),
         "weights": ("The balanced weight of the exponent", "EXPONENTS"),

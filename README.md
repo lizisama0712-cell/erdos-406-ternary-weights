@@ -1,6 +1,6 @@
 # Partial results on Erdős problem 406
 
-[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [Reproduction](VERIFY.md)
+[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [Reproduction](VERIFY.md)
 
 **Status** — AI-generated, unrefereed research. The original finiteness question remains open.
 
@@ -106,9 +106,17 @@ Here $b$ and the shift defining $D$ can be chosen separately for every $n$. The 
 
 If a clean power has a partition of its ones into $h$ progressions using $u$ distinct steps, then $h+u\geq(1-o(1))\lambda(n)$. The [paper](paper/twosided.pdf) and its [source](paper/twosided.md) also give bounds for descriptions using concatenation and unrestricted repetition (Theorem 6) and for rational ratios in any integer base (Theorem 7). These are asymptotic lower bounds. They do not require a digit 2.
 
+## V. Long blocks identify their exponent and position
+
+Fix $\eta>0$. For all sufficiently large $L$, a ternary block of length at least $\eta L$ occurring among $2^1,\ldots,2^L$ determines both its exponent and starting position. Overlap is allowed. For example, this rules out pairs of arbitrarily large powers with a common block as long as half the longer word.
+
+[Bugeaud, Sections 2.2–2.3](https://arxiv.org/pdf/2608.23017#page=6) already gives $R(n)=o(n)$ for the longest repetition within one word. Using [Evertse and Ferretti, Theorem 1.2](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf#page=4), we bound the number of dyadic intervals $[2^q,2^{q+1})$ containing an $n$ with $R(n)\geq\eta n$ by $10^{16}\eta^{-4}\log^2(216/\eta)$ for $0<\eta\leq1$. The estimate does not locate the last exception.
+
+The [paper](paper/blocks.pdf) and [source](paper/blocks.md) also describe affine relations between long blocks. Doubling a power that omits 2 gives a carry-free relation permitted by this classification. Finiteness is still open.
+
 ## Inspect or reproduce
 
-The [source of Note I](paper/shifts.md) is readable without a PDF viewer. These short checks for the four notes need only Python 3.12 with its standard library.
+The [source of Note I](paper/shifts.md) is readable without a PDF viewer. These short checks for these notes need only Python 3.12 with its standard library.
 
 ```sh
 python src/charges.py
@@ -117,6 +125,7 @@ python src/examples.py
 python src/audit.py results
 python counting/verify.py
 python src/twosided.py
+python src/blocks.py
 ```
 
 See [VERIFY.md](VERIFY.md) for the Lean proof build, its dependency pins and PDF generation.

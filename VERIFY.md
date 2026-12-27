@@ -229,3 +229,14 @@ python paper/printmath.py twosided --out build
 ```
 
 On Python 3.12 the seeded checks include 3,600 signed lists, 5,768 retained progressions and 3,573 gaps in active lengths. The programs contain 84 uses whose lengths lie strictly inside unmarked gaps. Exact fractions are used to test both directions. These are finite examples. The general statements and the argument for their constants must be checked in the [manuscript](paper/twosided.md).
+
+## 8. Check examples of long blocks
+
+[Note V](paper/blocks.pdf) uses two external theorems stated with sources in the [manuscript](paper/blocks.md). The first command uses the standard library. The second uses the dependencies of Section 4.
+
+```sh
+python src/blocks.py
+python paper/printmath.py blocks --out build
+```
+
+For exponents 1 through 256 the script finds 373,141 pairs of starts with a common first trit. In 3,223 pairs the maximal match from those starts overlaps. Each pair is checked against the cancellation formula of Section 4. The script also tests carry identities and 392 polynomial examples. These checks make no assertion about where the largest exceptions occur.
