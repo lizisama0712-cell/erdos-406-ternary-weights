@@ -335,3 +335,14 @@ Run `python -B src/cross.py` with Python 3.12 and its standard library. [Note XI
 - 768 cut comparisons in Section 10, including both signs, distinct and equal labels and both signs of the input. There were 764 cuts with a common top zero. The remaining four also satisfy the identity by direct computation.
 
 The examples in Section 17 give the inputs used for each test.
+
+## 15. Check simultaneous tests and independent sets
+
+Run `python -B src/graph.py` from the repository root with Python 3.12. [Note XII](paper/graph.pdf) is an analytic proof. The program uses integers and rational numbers to verify finite instances.
+
+- For all distance subsets of the first seven positive integers and lengths 1 through 11, ordinary ternary multiplication and a separate graph recurrence give 1,408 matching independence polynomials. For the nonempty subsets the program checks 4,191 weighted bounds with root intervals of width $2^{-72}$.
+- 672 affine families give 5,947 prefix comparisons in six bases. Of those, 2,690 also test the estimate for few distinct levels.
+- 645 exponent progression classes contain 943 surviving indices across all examples. The digit masks, offsets, progressions and deterministic random seed are in the script.
+- The checks for the tree constants and the two initial coefficients include the exact polynomial reduction at four leaves and the rational comparisons at five leaves.
+
+The tests do not constitute a formal verification of the limiting dimensions.

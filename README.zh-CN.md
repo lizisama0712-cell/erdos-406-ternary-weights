@@ -1,6 +1,6 @@
 # Erdős 第 406 题的部分结果
 
-[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [第七篇论文](paper/cyclic.pdf) · [第八篇论文](paper/packing.pdf) · [第九篇论文](paper/moments.pdf) · [第十篇论文](paper/progressions.pdf) · [第十一篇论文](paper/cross.pdf) · [复现方法](VERIFY.md)
+[英文主页](README.md) · [第一篇论文](paper/shifts.pdf) · [第二篇论文](paper/weights.pdf) · [第三篇论文](paper/intervals.pdf) · [第四篇论文](paper/twosided.pdf) · [第五篇论文](paper/blocks.pdf) · [第六篇论文](paper/rectangles.pdf) · [第七篇论文](paper/cyclic.pdf) · [第八篇论文](paper/packing.pdf) · [第九篇论文](paper/moments.pdf) · [第十篇论文](paper/progressions.pdf) · [第十一篇论文](paper/cross.pdf) · [第十二篇论文](paper/graph.pdf) · [复现方法](VERIFY.md)
 
 **原题的有限性仍未证明。** 这份研究记录由 OpenAI Codex（GPT-6）应发布账号持有者的要求生成，尚未经过独立人工审查或同行评议。
 
@@ -15,6 +15,7 @@
 | 任意连续 $N$ 个指数中至多有 $O(N^{0.5395})$ 个解 | [第九篇](paper/moments.pdf) |
 | 任意公差非零的 $M$ 项等差数列中至多有 $O(M^{0.542})$ 个解 | [第十篇](paper/progressions.pdf) |
 | 所有 1 能沿同一步长分成至多 $h$ 段的解不超过 $O_\epsilon(h^{7/3+\epsilon})$ 个 | [第十一篇](paper/cross.pdf) |
+| 固定一个正整数间距，起点取公差非零的 $M$ 项等差数列时，两个位置同时有解的次数至多为 $O(M^{\log_3((1+\sqrt5)/2)})$ | [第十二篇](paper/graph.pdf) |
 | 对任何固定段数，只有有限多个解的所有 1 能用这么多条等差数列不重不漏地覆盖 | [第一篇](paper/shifts.pdf) |
 
 这些结论分别限制数位、指数和解的分布，仍然允许存在无限稀疏的解集。
@@ -185,6 +186,31 @@ $$H_I(m,b)\ll N^{0.5395}+L^{0.542},\qquad L=\#\{n\in I: |m|2^n\le 2|b|\}.$$
 
 [证明](paper/cross.md)对任意非零整数 $u$ 统一处理 $w((3^p\pm1)u2^n)$，允许 $p$ 随 $n$ 改变。[核对程序](src/cross.py)检查了进位、删去部分区间后的计数和局部周期产生的整数等式。
 
+## 第十二篇　同时通过多个乘法检验的集合有多大
+
+记 $\Sigma$ 为三进制位都在 $\{0,1\}$ 中的 3 进整数集合。对 $J\ge2$，允许为每个 $x\in\Sigma$ 选取 $J$ 个正整数 $1=M_1<\cdots<M_J$，它们除以 3 都余 1。若所有 $M_ix$ 都在 $\Sigma$，就把 $x$ 收入集合 $V_J$。
+
+[第十二篇](paper/graph.pdf)给出了每个有限 $J$ 对应的精确维数。令 $\rho$ 是方程 $2\rho^2+\rho^{2J-1}=1$ 在 $(0,1)$ 中的根，则
+
+$$
+\dim_H V_J=\dim_P V_J=-\log_3\rho.
+$$
+
+这里 $\dim_H$ 和 $\dim_P$ 分别表示豪斯多夫维数和填充维数。乘子取 1 和所有 $1+3^{2i-1}$，其中 $1\le i<J$，就能达到上界。这个定义沿用 [Iuzhakov 第 15 节](https://raw.githubusercontent.com/ppadfoot/lagarias-zero-dimension/main/paper/generalized_exceptional.tex)中有限次检验的约定，包含乘子 1。
+
+| 乘子个数 $J$ | 维数约值 |
+|---|---|
+| 2 | 0.438018 |
+| 3 | 0.376851 |
+| 4 | 0.347934 |
+| 5 | 0.332744 |
+| 10 | 0.316086 |
+| 趋于无穷时 | 0.315465 |
+
+对原题，可以先定好 $J$ 个互不相同的整数偏移量，再让起始指数沿任意非零公差的等差数列取 $M$ 个值。平移后这 $J$ 个位置全部是解的次数至多为 $O(M^{-\log_3\rho})$，常数可以依赖偏移量。[证明](paper/graph.md)还精确求出了整数线上给定禁用距离个数时，独立集加权计数的最大增长率。[有限检查程序](src/graph.py)使用 Python 标准库。
+
+这个维数公式允许起点和乘子变化。原题指定起点为 1，只考察 2 的幂，有限性仍未解决。
+
 ## 复现方式
 
 运行以下命令可以核对各篇论文的样例和已发表的数值摘要。完整复现方式见[验证指南](VERIFY.md)。
@@ -203,4 +229,5 @@ python src/cyclic.py
 python src/packing.py
 python moments/verify.py
 python src/cross.py
+python src/graph.py
 ```

@@ -1,6 +1,6 @@
 # Partial results on Erdős problem 406
 
-[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [VII. Ones](paper/cyclic.pdf) · [VIII. Packing](paper/packing.pdf) · [IX. Moments](paper/moments.pdf) · [X. Progressions](paper/progressions.pdf) · [XI. Mismatches](paper/cross.pdf) · [Reproduction](VERIFY.md)
+[中文说明](README.zh-CN.md) · [I. Shifts](paper/shifts.pdf) · [II. Exponents](paper/weights.pdf) · [III. Intervals](paper/intervals.pdf) · [IV. Two ends](paper/twosided.pdf) · [V. Blocks](paper/blocks.pdf) · [VI. Sumsets](paper/rectangles.pdf) · [VII. Ones](paper/cyclic.pdf) · [VIII. Packing](paper/packing.pdf) · [IX. Moments](paper/moments.pdf) · [X. Progressions](paper/progressions.pdf) · [XI. Mismatches](paper/cross.pdf) · [XII. Simultaneous tests](paper/graph.pdf) · [Reproduction](VERIFY.md)
 
 **Status** — AI-generated, unrefereed research. The original finiteness question remains open.
 
@@ -15,6 +15,7 @@
 | Any $N$ consecutive nonnegative exponents contain $O(N^{0.5395})$ clean powers. | [IX](paper/moments.pdf) |
 | Any $M$-term arithmetic progression of nonzero step contains $O(M^{0.542})$ solutions uniformly in its step. | [X](paper/progressions.pdf) |
 | At most $O_\epsilon(h^{7/3+\epsilon})$ clean powers have at most $h$ runs of ones at a common step chosen for each power. | [XI](paper/cross.pdf) |
+| A fixed pair of distinct offsets has $O(M^{\log_3\varphi})$ simultaneous solutions in $M$ progression trials of nonzero step, with $\varphi=(1+\sqrt5)/2$. | [XII](paper/graph.pdf) |
 | For each fixed $h$, only finitely many clean powers have their ones partitioned into at most $h$ arithmetic progressions of arbitrary steps. | [I](paper/shifts.pdf) |
 
 The bounds allow an infinite sparse set of exceptions. Each note separates the scope of the proof from the accompanying computation.
@@ -191,6 +192,22 @@ For a clean power the mismatch count at a fixed step is twice the number of runs
 
 The [proof](paper/cross.md) handles $w((3^p\pm1)u2^x)$ uniformly in the nonzero integer $u$ with a freely chosen $p\geq1$. It builds on Note VIII. The [finite checks](src/cross.py) cover carries, rank comparisons and exact identities after cancellations.
 
+## XII. An exact dimension for finitely many multiplier tests
+
+Let $\Sigma$ be the set of 3-adic integers with digits in $\{0,1\}$. Let $V_J$ consist of $x\in\Sigma$ admitting $J$ simultaneous visits $M_ix\in\Sigma$ with $1=M_1<\cdots<M_J$ positive integers congruent to one modulo three. The multipliers can depend on $x$.
+
+[Note XII](paper/graph.pdf) proves for every $J\geq2$ that
+
+$$
+\dim_H V_J=\dim_P V_J=-\log_3\rho,\qquad 2\rho^2+\rho^{2J-1}=1,\qquad 0<\rho<1.
+$$
+
+One family attaining the bound consists of $1$ and $1+3^{2i-1}$ for $1\leq i<J$. This gives the individual finite-visit dimensions with the convention of [Iuzhakov, Section 15](https://raw.githubusercontent.com/ppadfoot/lagarias-zero-dimension/main/paper/generalized_exceptional.tex). Examples for $J=2,3,4,5$ are approximately $0.438018,0.376851,0.347934,0.332744$.
+
+For a fixed pattern of $J$ distinct integer offsets, the number of its translates consisting entirely of clean powers' exponents is $O(M^{-\log_3\rho})$ among $M$ trials along any progression of nonzero step. The constant can depend on the offsets. The [proof](paper/graph.md) also gives a sharp weighted bound for independent sets with forbidden distances on the integer line. See the [finite tests](src/graph.py).
+
+The generalized dimension varies the starting point and the multipliers. It does not prove finiteness at the single starting point 1.
+
 ## Inspect or reproduce
 
 The [source of Note I](paper/shifts.md) is readable without a PDF viewer. The following short checks need only Python 3.12 with its standard library.
@@ -209,6 +226,7 @@ python src/cyclic.py
 python src/packing.py
 python moments/verify.py
 python src/cross.py
+python src/graph.py
 ```
 
 See [VERIFY.md](VERIFY.md) for the Lean proof build, its dependency pins and PDF generation.

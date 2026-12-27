@@ -258,6 +258,26 @@ def diagram(c, y, name):
             rule(c, d-24, y-4, d-19, y-7, ACCENT, 1.15)
             rule(c, d-24, y-10, d-19, y-7, ACCENT, 1.15)
         return y-60
+    if name == "distances":
+        if c:
+            left, step, mid = X+22, 44, y-44
+            chosen = {0, 2, 7, 9}
+            label(c, X, y-10, "Distances 1 and 3", HEAVY, 9.0, SEA)
+            label(c, W-X, y-10, "Occupied positions   0, 2, 7, 9", FACE, 9.0, GRAY, "right")
+            for i in range(8):
+                a = left+i*step
+                c.setLineWidth(.84)
+                c.setStrokeColor(color("#83AFAE"))
+                c.bezier(a, mid, a+step*.44, mid+30, a+step*2.56, mid+30, a+3*step, mid)
+            rule(c, left, mid, left+10*step, mid, INK, .8)
+            for i in range(11):
+                a = left+i*step
+                c.setFillColor(color(SEA if i in chosen else "#F6F9F9"))
+                c.setStrokeColor(color(SEA if i in chosen else "#72918B"))
+                c.circle(a, mid, 8.7, fill=1, stroke=1)
+                label(c, a, mid-3.15, str(i), HEAVY, 8.8,
+                      "#FFFFFF" if i in chosen else INK, "center")
+        return y-59
     if name == "witness":
         plus = [51, 72, 90, 110, 111, 140, 144, 148, 192]
         minus = [40, 42, 47, 57, 65, 96, 116, 142, 185]
@@ -378,6 +398,7 @@ def run(src, dest, running, accent):
 
 if __name__ == "__main__":
     opts = {
+        "graph": ("Simultaneous tests and distance graphs", "DISTANCE GRAPHS"),
         "cross": ("Counting powers with a freely chosen shift", "VARIABLE SHIFTS"),
         "shifts": ("Variable shifts and sparse products", "COUNTING"),
         "rectangles": ("Sumsets in exceptional exponents", "SUMSETS"),
